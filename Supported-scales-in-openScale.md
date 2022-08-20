@@ -169,7 +169,7 @@ If you want to help to support your Bluetooth scale please see [here](How-to-rev
 <td>Used Trisa Body Analyze body measurement library until original <a href="https://github.com/oliexdev/openScale/issues/373">QN scale library</a> is full reverse engineered</td>
 </tr>
 <tr>
-<td>Beurer BF105, BF600, BF850, BF950 and Silvercrest SBF77, Sanitas SBF 72</td>
+<td>Beurer BF105, BF600, BF850, BF950 and Silvercrest SBF76 / SBF77, Sanitas SBF 72</td>
 <td align="center">&#10003;</td>
 <td align="center">n/a</td>
 <td align="center">&#10003;</td>
@@ -181,6 +181,13 @@ If you want to help to support your Bluetooth scale please see [here](How-to-rev
 <td align="center">n/a</td>
 <td align="center">n/a</td>
 <td></td>
+</tr>
+<tr>
+<td>Huawei AH100 / CH100</td>
+<td align="center">&#10003;</td>
+<td align="center">o</td>
+<td align="center">o</td>
+<td>openScale currently supports only weight and fat</td>
 </tr>
 </table>
 &#10003; : supported in openScale <br>
