@@ -142,7 +142,7 @@ if __name__ == '__main__':
             writer.writerow({'dateTime': timestamp, 'weight': weight})
 ```
 
-## Google Fit Takeout --> openScale CSV file
+## Google Fit CSV file --> openScale CSV file
 
 by sainigma see https://github.com/oliexdev/openScale/issues/1040
 
