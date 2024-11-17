@@ -36,32 +36,53 @@ if __name__ == '__main__':
 
 ## Libra CSV file --> openScale CSV file
 
-by feclare see https://github.com/oliexdev/openScale/issues/28
+initial script by feclare see https://github.com/oliexdev/openScale/issues/28
+
+modified script by abatula see https://github.com/oliexdev/openScale/issues/1050
 
 ```python
 #!/usr/bin/env python
 """
 Simple script to transform libra csv file to openscale format
+Optional argument to convert lbs to kg for correct import
+Sample usage:
+# Does not modify the Libra values
+python libra_to_openscale.py Libra_2024-06-04.csv
+# Convert Libra values from lbs to kg
+python libra_to_openscale.py Libra_2024-06-04.csv lbs
 """
 import sys
 import csv
 from dateutil.parser import parse
 
-if len(sys.argv) != 2:
-    print "Missing file to transform\n"
+if len(sys.argv) < 2:
+    print('Missing file to transform')
     sys.exit(1)
 
-r = csv.reader(file(sys.argv[1]), delimiter=";")
-writer = csv.writer(file("openScale_data_Libra.csv", "w"), delimiter=",")
+if (len(sys.argv) > 2) and (sys.argv[2] == 'lbs'):
+    print('Converting Libra data from lbs to kg')
+    weight_scalar = 0.453592
+else:
+    print('Leaving Libra data as-is (kg)')
+    weight_scalar = 1
 
-for w in r:
-    if len(w) == 0 or w[0].startswith("#"):
-        continue
-    time = w[0]
-    weight = w[1]
-    comment = w[5]
-    d = parse(time)
-    writer.writerow([d.strftime('%d.%m.%Y %H:%M'), weight, 0.0, 0.0, 0.0, 0.0, 0.0, comment])
+
+with open(sys.argv[1], 'r') as inputfile:
+    r = csv.reader(inputfile, delimiter=";")
+    lines = list(r)
+
+with open('openScale_data_Libra.csv', 'w') as outputfile:
+    writer = csv.writer(outputfile, delimiter=",")
+    for w in lines:
+        if len(w) == 0 or w[0].startswith("#"):
+            continue
+        time = w[0]
+        weight_float = float(w[1]) * weight_scalar
+        weight = f'{weight_float:.1f}'
+        comment = w[5]
+        d = parse(time)
+        
+        writer.writerow([d.strftime('%d.%m.%Y %H:%M'), weight, 0.0, 0.0, 0.0, 0.0, 0.0, comment])
 ```
 
 ## openScale CSV file --> Garmin format
