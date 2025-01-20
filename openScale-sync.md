@@ -1,16 +1,18 @@
 # ![openScale sync logo](https://github.com/oliexdev/openScale/blob/master/docs/sync/openscale_sync.png) openScale sync
 
-_Synchronise your openScale weight data to GoogleFit and/or MQTT._
+_Synchronize your openScale measurements with external services_
 
 <a href="https://play.google.com/store/apps/details?id=com.health.openscale.sync" target="_blank">
 <img src="https://play.google.com/intl/en_us/badges/images/generic/en-play-badge.png" alt="Get it on Google Play" height="80"/></a>
 
 # Features
-* automatic synchronization to GoogleFit and/or MQTT 3.1 when inserting, editing, deleting in openScale
-* manual complete synchronization from/to openScale/GoogleFit/MQTT 3.1
-* background service which is only called when needed (low battery consumption)
-* selectable openScale user to synchronize with
-* easy to use graphical user interface
+* ***Seamless External Service Integration:*** Effortlessly synchronize data with external services like Health Connect, Wger, and MQTT (versions 3.1 and 5.0).
+* ***Real-time Synchronization:*** Automatically synchronize data upon insertion, editing, deletion, or clearing of measurements within openScale.
+* ***Configurable Service Activation:*** Easily enable or disable individual external services to tailor your synchronization preferences.
+* ***On-Demand Full Synchronization:*** Initiate a complete data synchronization manually whenever needed.
+* ***Intelligent Foreground Service:*** Utilizes a foreground service that activates only when required, minimizing battery consumption.
+* ***User-Specific Synchronization:*** Select the specific openScale user for targeted data synchronization.
+* ***Intuitive User Interface:*** Enjoy a user-friendly graphical interface for effortless navigation and control.
 
 # Privacy
 
