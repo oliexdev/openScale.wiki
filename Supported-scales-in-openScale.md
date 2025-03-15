@@ -189,6 +189,13 @@ If you want to help to support your Bluetooth scale please see [here](How-to-rev
 <td align="center">o</td>
 <td>openScale currently supports only weight and fat</td>
 </tr>
+<tr>
+<td>Renpho ES-CS20M</td>
+<td align="center">&#10003;</td>
+<td align="center">o</td>
+<td align="center">&#10003;</td>
+<td></td>
+</tr>
 </table>
 &#10003; : supported in openScale <br>
 o : supported by the scale but still needs to be reverse engineered<br>
