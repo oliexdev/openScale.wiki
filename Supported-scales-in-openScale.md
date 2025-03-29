@@ -77,7 +77,7 @@ If you want to help to support your Bluetooth scale please see [here](How-to-rev
 <td>-</td>
 </tr>
 <tr>
-<td>Xiaomi Mi scale v2</td>
+<td>Xiaomi Mi Body Composition Scale 2</td>
 <td align="center">&#10003;</td>
 <td align="center">&#10003;</td>
 <td align="center">&#10003;</td>
@@ -276,7 +276,7 @@ _Please select a scale for further information_
 <th>
 <br>
 <img src='../raw/master/docs/scales/mi_scalev2.jpg' width='250px' alt='image missing' /> <br>
-<sub>Xiaomi Mi scale v2</sub>
+<sub>Xiaomi Mi Body Composition Scale 2</sub>
 </th>
 
   </tr>
