@@ -11,8 +11,3 @@
   * [Xiaomi](Xiaomi-Bluetooth-Mi-Scale)
 * [Implemented body metric estimations](Body-metric-estimations)
 * [Useful import scripts](Useful-import-scripts)
-
-[openScale sync](openScale-sync)
----
-* [MQTT 3.1 support](MQTT-support)
-* [wger support](wger-support)
