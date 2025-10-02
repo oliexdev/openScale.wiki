@@ -2,7 +2,16 @@
 
 If you want to help to support your Bluetooth scale please see [here](How-to-reverse-engineer-a-Bluetooth-4.x-scale) for further information.
 
-## Overview
+## Scale support overview (for reference only, may not always be accurate)
+
+> [!IMPORTANT]
+> - I do **not own** every scale.  
+> - openScale is an **open-source, community-driven project**.  
+> - Some scales may be **incompatible**, and I cannot guarantee that all features will work.  
+> - openScale relies on user contributions; if you can help with testing or implementing support, **pull requests are very welcome**.  
+> - Please understand that this project is maintained **voluntarily**, and there is **no official warranty or support**.  
+> - Users should have **realistic expectations**: not every scale will work perfectly, and encountering issues is normal.
+> - Bluetooth protocols can **change at any time**, some cheap scales may be **poorly implemented by the manufacturer**.  
 
 <table>
 <tr>
