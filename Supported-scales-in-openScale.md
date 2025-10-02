@@ -11,7 +11,8 @@ If you want to help to support your Bluetooth scale please see [here](How-to-rev
 > - openScale relies on user contributions; if you can help with testing or implementing support, **pull requests are very welcome**.  
 > - Please understand that this project is maintained **voluntarily**, and there is **no official warranty or support**.  
 > - Users should have **realistic expectations**: not every scale will work perfectly, and encountering issues is normal.
-> - Bluetooth protocols can **change at any time**, some cheap scales may be **poorly implemented by the manufacturer**.  
+> - Bluetooth protocols can **change at any time**, some cheap scales may be **poorly implemented by the manufacturer**. 
+> - Contributions are always welcome! If you can help test scales, improve support, or fix issues, please submit a pull request.
 
 <table>
 <tr>
