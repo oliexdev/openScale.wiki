@@ -9,14 +9,22 @@ Adding support for a new Bluetooth scale in openScale is a two-part process: fir
 
 Before writing code, you must understand how the scale communicates. The key is to capture the Bluetooth traffic between the scale and its official manufacturer's app.
 
-1. **Enable Bluetooth HCI Snoop Log**  
+1. **Discover the Bluetooth services and characteristic**
+   - Enable File Logging in the openScale app, go to `Settings > General` and enable the `File logging` option.
+   - Add the Scale as a Debug Device, go to `Settings > Bluetooth` and find your scale in the list. Tap the three-dot menu to its right and select `Save as debug device`. This assigns the generic `Debug GATT` handler to it.
+   - Capture the Bluetooth services and characteristic, return to the openScale `Overview` screen and tap the Bluetooth icon in the top bar to initiate a connection to your debug device.
+   - Export and Analyze the Log, go back to `Settings > General`, tap the `Export log file` button. This will create a shareable `.txt` file.
+   - Open this log file. It will contain a list of all discovered services and characteristics
+
+
+2. **Enable Bluetooth HCI Snoop Log**  
    - In Android Developer Options, enable **Bluetooth HCI snoop log**.  
    - Toggle Bluetooth off and on to start logging.
 
 2. **Capture Traffic**  
    - Use the manufacturer's app to weigh yourself multiple times.  
    - Record the exact weight and any other metrics (e.g., body fat, water percentage) along with timestamps.  
-   - Repeat for several measurements to capture varied data.
+   - Repeat for several various measurements to capture varied data along with the user information (age, activity level, height and so on)
 
 3. **Extract the Log File**  
    - Disable the HCI snoop log.  
@@ -30,8 +38,9 @@ Before writing code, you must understand how the scale communicates. The key is 
      - Focus on **Write** and **Indication/Notification** packets.
 
 **Questions to answer:**  
- - What commands does the app send to the scale (start measurement, sync user profile)?  
- - In what format does the scale send its data (Handle Value Notification/Indication packets, characteristic UUID, byte payload)?
+ - What are the key Service and Characteristic UUIDs? You'll need them for reading, writing, and subscribing to notifications.
+ - What commands does the app send to the scale? Look for `Write` requests. What do their byte payloads mean (start measurement, sync user profile)
+ - In what format does the scale send its data? Look at the `Handle Value Notification` or `Indication` packets. Analyze the byte payload structure to decode weight, impedance, and other values
 
 ---
 
