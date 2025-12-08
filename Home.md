@@ -11,7 +11,7 @@
 *Open-source weight and body metrics tracker, with support for Bluetooth scales*
 
 * [Frequently Asked Questions (FAQ)](Frequently-Asked-Questions-(FAQ))
-  * [How-to support a new scale](How-to-reverse-engineer-a-Bluetooth-4.x-scale)
+  * [How-to support a new scale](How-to-support-a-new-scale)
   * [Autosync with Nextcloud](Autosync-with-Nextcloud)
 * [Overview of supported scales](Supported-scales-in-openScale)
   * [Custom Bluetooth Scale](Custom-Bluetooth-Scale)
