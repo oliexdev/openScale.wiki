@@ -1,7 +1,3 @@
-## How to support your scale
-
-If you want to help to support your Bluetooth scale please see [here](How-to-reverse-engineer-a-Bluetooth-4.x-scale) for further information.
-
 ## Scale support overview (for reference only, may not always be accurate)
 
 > [!IMPORTANT]
@@ -13,6 +9,9 @@ If you want to help to support your Bluetooth scale please see [here](How-to-rev
 > - Users should have **realistic expectations**: not every scale will work perfectly, and encountering issues is normal.
 > - Bluetooth protocols can **change at any time**, some cheap scales may be **poorly implemented by the manufacturer**. 
 > - Contributions are always welcome! If you can help test scales, improve support, or fix issues, please submit a pull request.
+
+> [!NOTE]
+> If you want to help to support your Bluetooth scale please read [How to support a new scale](How-to-support-a-new-scale) for further information.
 
 <table>
 <tr>
