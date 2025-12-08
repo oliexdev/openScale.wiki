@@ -1,4 +1,4 @@
-# How to Create a New Scale Handler in openScale
+# How to support a new scale in openScale
 
 Adding support for a new Bluetooth scale in openScale is a two-part process: first, you need to reverse-engineer the scale's communication protocol, and then implement a new **handler** within the app to manage this protocol. This guide will walk you through creating a new `ScaleDeviceHandler` in openScale's modern Kotlin-based architecture.
 
