@@ -643,3 +643,74 @@ if __name__ == '__main__':
 
     print(f"Converted {count} measurements to {output_file}")
 ```
+
+## Tanita CSV file --> openScale CSV file
+
+by Montyr see https://github.com/oliexdev/openScale/issues/1264
+
+```python
+#!/usr/bin/env python3
+
+from datetime import datetime
+import argparse
+
+TANITA_DICT = {
+"{0": "Unknown1",
+"~0": "Length unit",
+"~1": "Mass unit",
+"~2": "Unknown2",
+"~3": "Unknown3",
+"Bt": "Unknown4", #it has something to do with the athlete mode. When I set male athelete it is 2, when I set male it is 0"
+"Wk": "WEIGHT", #kg
+"MI": "Body mass index (BMI)", #should be calculated anyways?
+"MO": "Model",
+"DT": "DATE",
+"Ti": "TIME",
+"GE": "Gender",
+"AG": "Age",
+"Hm": "Height",
+"AL": "Activity Level",
+"FW": "BODY_FAT", #%
+"Fr": "Arm fat (right) %",
+"Fl": "Arm fat (left) %",
+"FR": "Leg fat (right) %",
+"FL": "Leg fat (left) %",
+"FT": "Torso fat %",
+"mW": "MUSCLE", #kg
+"mr": "Arm muscle (right) %",
+"ml": "Arm muscle (left) %",
+"mR": "Leg muscle (right)%",
+"mL": "Leg muscle (left) %",
+"mT": "Torso muscle %",
+"bW": "BONE", #kg
+"IF": "Visceral fat rating", #Might be used for VISCERAL_FAT
+"rA": "Estimated metabolic age",
+"rD": "Daily calorie intake (DCI)",
+"ww": "WATER",
+"CS": "Unknown5" #this does change per entry"
+}
+
+OPENSCALE_HEADER = "DATE,TIME,WEIGHT,BODY_FAT,MUSCLE,WATER,BONE"
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser()
+    parser.add_argument('tanita_csv_file_path')
+    parser.add_argument('output_path')
+
+    args = parser.parse_args()
+    with open(args.output_path, 'w') as outp:
+        outp.write(OPENSCALE_HEADER+"\n")
+
+        with open(args.tanita_csv_file_path, 'r') as inp:
+            for line in inp:
+                row = line.strip().replace('"', '').split(",")
+                cur= {}
+
+                #convert date
+                row[13] = datetime.strptime(row[13], "%d/%m/%Y").strftime('%Y-%m-%d')
+
+                for i in range(0, len(row), 2):
+                    cur[TANITA_DICT[row[i]]] = str(row[i+1])
+
+                outp.write(",".join([cur[header] for header in OPENSCALE_HEADER.split(",")])+"\n")
+```
