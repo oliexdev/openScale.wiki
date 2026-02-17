@@ -79,7 +79,7 @@
 <td>-</td>
 </tr>
 <tr>
-<td>MGB / Vitalmaxx / Vigorun</td>
+<td>MGB / Vitalmaxx / Vigorun / FitTrack Beebo</td>
 <td align="center">&#10003;</td>
 <td align="center">n/a</td>
 <td align="center">&#10003;</td>
