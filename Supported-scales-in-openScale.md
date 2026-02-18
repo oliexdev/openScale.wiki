@@ -36,6 +36,13 @@
 <td>No data on the scale is ever deleted</td>
 </tr>
 <tr>
+<td>Xiaomi Body Composition Scale S400</td>
+<td align="center">&#10003;</td>
+<td align="center">n/a</td>
+<td align="center">&#10003;</td>
+<td>See <a href="https://github.com/oliexdev/openScale/pull/1297">#1297</a> for more details</td>
+</tr>
+<tr>
 <td>Medisana BS410/BS430/BS444/BS440/BSA41</td>
 <td align="center">&#10003;</td>
 <td align="center">n/a</td>
