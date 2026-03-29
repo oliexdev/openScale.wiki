@@ -7,7 +7,7 @@ Adding support for a new Bluetooth scale in openScale is a two-part process: fir
 
 ## Part 1: Analyzing the Bluetooth Protocol
 
-Before writing code, you must understand how the scale communicates. The key is to capture the Bluetooth traffic between the scale and its official manufacturer's app.
+Before writing code, you must understand how the scale communicates. The key is to capture the Bluetooth traffic between the scale and its official manufacturer's app. For a general introduction to Bluetooth reverse engineering, see the [Gadgetbridge Bluetooth Development Guide](https://gadgetbridge.org/internals/development/bluetooth/)
 
 1. **Discover the Bluetooth services and characteristic**
    - Enable File Logging in the openScale app, go to `Settings > General` and enable the `File logging` option.
