@@ -185,7 +185,7 @@
 <td>Used Trisa Body Analyze body measurement library until original <a href="https://github.com/oliexdev/openScale/issues/373">QN scale library</a> is full reverse engineered</td>
 </tr>
 <tr>
-<td>Beurer BF105, BF600, BF850, BF915, BF950 and Silvercrest SBF76 / SBF77, Sanitas SBF 72</td>
+<td>Beurer BF105, BF500, BF600, BF850, BF915, BF950 and Silvercrest SBF76 / SBF77, Sanitas SBF 72</td>
 <td align="center">&#10003;</td>
 <td align="center">n/a</td>
 <td align="center">&#10003;</td>
@@ -416,6 +416,16 @@ _Please select a scale for further information_
 <th>
 <img src='../raw/master/docs/scales/sanitas_sbf72.jpg' width='300px' alt='image missing' /> <br>
 <sub>Sanitas SBF 72</sub>
+</th>
+</tr>
+
+<tr>
+<th>
+<img src='../raw/master/docs/scales/beurer_bf500.jpg' width='300px' alt='image missing' /> <br>
+<sub>Beurer BF500</sub>
+</th>
+<th>
+-
 </th>
 </tr>
 
