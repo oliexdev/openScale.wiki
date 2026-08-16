@@ -48,6 +48,20 @@ Before writing code, you must understand how the scale communicates. The key is 
 
 Once you have decoded the protocol, you can implement the handler. `ScaleDeviceHandler` encapsulates all device-specific logic.
 
+## 0. Ground Rules
+
+Please read these before you start writing code. They are what keeps ~40 drivers maintainable side by side, and they are the points that come up most often in review.
+
+**Everything you add belongs to your scale.** A new device should be a new handler file, optionally one library file, one line in `ScaleFactory`, one line in `ScaleCatalog`, and your tests. Nothing else.
+
+* **One library file per handler, not a package.** Put protocol parsing, decryption and body-composition math in a single `app/src/main/java/com/health/openscale/core/bluetooth/libs/MyScaleLib.kt` — not split across several files or a sub-package. Keep it free of Android dependencies so it can be unit-tested on the JVM, and leave the handler as the thin layer that moves bytes.
+* **Do not change the shared Bluetooth infrastructure.** `ScaleDeviceHandler`, the adapters (`GattScaleAdapter`, `BroadcastScaleAdapter`, `SppScaleAdapter`), `ScaleCommunicator` and everything else under `core/bluetooth/` outside `scales/` and `libs/` is shared by every scale in the app — a change there can break devices nobody in the PR owns. If your scale genuinely needs something the base class cannot do, **open an issue first** and describe what the protocol requires and why the existing helpers are not enough. A pull request that quietly modifies the base class will be asked to split that part out.
+* **Only decode what you have actually seen.** Decode a field only if a capture proves what it means. Fields you guessed at are written into people's measurement history, and plausibility checks do not save you — an unknown byte pair will pass a range check often enough to look right.
+* **Do not compute what openScale already derives.** BMI, BMR, lean body mass and similar values come from the app's own derived-value system. Publish what the scale really sends — weight, fat, impedance, heart rate — and leave the rest at zero.
+* **Secrets stay with the user.** If the scale needs a vendor key, offer an input for it via `DeviceConfigurationUi()` and store it in the per-driver settings. Do not add key-extraction tooling and never commit keys, MAC addresses or personal captures.
+
+The usual project conventions apply on top of that: the GPLv3 header on every new file, logging through the handler's `logD`/`logI`/`logW` helpers (not `android.util.Log`), and user-facing text in `res/values/strings.xml`.
+
 ## 1. Create a New Handler File
 
 In `app/src/main/java/com/health/openscale/core/bluetooth/scales/`, create a Kotlin file, e.g., `MyNewScaleHandler.kt`.
@@ -221,6 +235,10 @@ Add one fixture per product your handler reports under a different display name 
 
 > [!NOTE]
 > Everything else in the published table — display name, connection type, capabilities — is read from your `supportFor`, so there is nothing else to write down. Only a free-text note for the "Remarks" column is maintained by hand, in `app/src/test/resources/scale_catalog_remarks.txt`.
+
+Beyond that one fixture, add a unit test in `app/src/test/` for your library file — feed it a payload you captured (with the byte layout written down in a comment) and assert the values it decodes. This is the part reviewers can actually check, because nobody else owns your scale.
+
+Use [Truth](https://truth.dev) assertions (`assertThat(...)`) like the rest of the suite rather than `org.junit.Assert.*`, and only pull in Robolectric if your code touches Android classes.
 
 Then run the tests:
 
