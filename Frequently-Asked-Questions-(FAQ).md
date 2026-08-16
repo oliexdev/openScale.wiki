@@ -18,7 +18,7 @@ If your scale name does not show up in openScale during the search at _Settings-
 
 ## Why doesn't openScale directly synchronize measurements with third parties?
 
-Personally, I don't want to synchronise any health data to a company for privacy reasons. Therefore, openScale doesn't send any data to a cloud, and not having permission to access the internet is a strong guarantee of that. Additionally, most of the licenses used by the cloud companies are incompatible with the GPLv3 license. So openScale won't support it directly, but you can install [openScale sync](openScale-sync) to synchronize your health data.
+Personally, I don't want to synchronise any health data to a company for privacy reasons. Therefore, openScale doesn't send any data to a cloud, and not having permission to access the internet is a strong guarantee of that. Additionally, most of the licenses used by the cloud companies are incompatible with the GPLv3 license. So openScale won't support it directly, but you can install [openScale sync](https://github.com/oliexdev/openScale-sync) to synchronize your health data.
 
 ## Why is my language xyz missing or incomplete?
 
