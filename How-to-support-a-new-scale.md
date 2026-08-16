@@ -190,9 +190,45 @@ internal fun createHandlers(): List<ScaleDeviceHandler> = listOf(
 ```
 
 > [!IMPORTANT]
-> The order matters: `ScaleFactory` picks the **first** handler whose `supportFor` returns a non-null result. A matcher that is too broad (for example one that matches on a very short name prefix) will steal devices from handlers further down the list. `ScaleFactoryTest` in `app/src/test` guards the registry as a whole against exactly that, so run `./gradlew test` after adding your handler.
+> The order matters: `ScaleFactory` picks the **first** handler whose `supportFor` returns a non-null result. A matcher that is too broad (for example one that matches on a very short name prefix) will steal devices from handlers further down the list.
 
-## 6. Compile and Test
+## 6. Add Your Scale to the Catalog
+
+This is the last required step, and it is a single line. Open `app/src/test/java/com/health/openscale/core/bluetooth/ScaleCatalog.kt` and add your scale to the `fixtures` list: a synthetic advertisement your `supportFor` recognises, plus the handler that has to claim it.
+
+```kotlin
+// In ScaleCatalog.kt, in the fixtures list
+
+device("MY_SCALE_BT_NAME") claimedBy MyNewScaleHandler::class.java,
+```
+
+If your scale advertises no name and is recognised by its manufacturer data or service UUIDs instead, describe it the same way you match it:
+
+```kotlin
+advertisement(
+    services = listOf(uuid16(0xFFD0)),
+    manufacturerData = listOf(0x06D0 to ByteArray(20)),
+) claimedBy MyNewScaleHandler::class.java,
+```
+
+That one line does three jobs:
+
+* **It proves your handler is reachable.** `ScaleFactoryTest` runs every fixture through the real registry and asserts that *your* handler wins — this is what catches an existing driver swallowing your device, or your matcher stealing someone else's.
+* **It publishes your scale.** `ScaleCatalogTest` asks the winning handler for its `DeviceSupport` and generates the wiki page [Overview of supported scales](Supported-scales-in-openScale) from it. CI regenerates and pushes that page on every merge to `master`, so your scale appears in the table without anyone editing the wiki.
+* **It keeps the table honest.** A registered handler without a fixture fails the build, which is what stopped the old hand-written table from drifting behind the code.
+
+Add one fixture per product your handler reports under a different display name (the Beurer, Medisana and Omron drivers each cover several models), because each display name becomes its own row.
+
+> [!NOTE]
+> Everything else in the published table — display name, connection type, capabilities — is read from your `supportFor`, so there is nothing else to write down. Only a free-text note for the "Remarks" column is maintained by hand, in `app/src/test/resources/scale_catalog_remarks.txt`.
+
+Then run the tests:
+
+```bash
+./gradlew test
+```
+
+## 7. Compile and Test
 
 Compile and run the app on your Android device.
 
@@ -202,7 +238,7 @@ Compile and run the app on your Android device.
 4. Select it, attempt to connect, and step on the scale.
 5. Use Logcat in Android Studio to monitor the log messages (filtered by your handler's TAG), or use the in-app logging under `Settings > General > File logging`. This is essential for debugging your connection and parsing logic.
 
-## 7. Contributing Your Handler
+## 8. Contributing Your Handler
 
 Once your handler is working reliably, sharing it with the openScale community is a fantastic way to give back.
 
