@@ -1,12 +1,12 @@
 <!-- 
 <p align="center">
-<a href="../raw/master/doc/screens/screen_graph.png" target="_blank">
-<img src='../raw/master/doc/screens/screen_graph.png' width='300px' alt='missing' /> </a> <br>
+<a href="../raw/master/docs/screens/2_chart.png" target="_blank">
+<img src='../raw/master/docs/screens/2_chart.png' width='300px' alt='missing' /> </a> <br>
 <sub>Caption</sub>
 </p>
 -->
 
-# <img src="https://github.com/oliexdev/openScale/blob/master/fastlane/metadata/android/en-GB/images/icon.png" alt="openScale logo" height="45"/> [openScale](Home)
+# <img src="https://raw.githubusercontent.com/oliexdev/openScale/master/fastlane/metadata/android/en-GB/images/icon.png" alt="openScale logo" height="45"/> [openScale](Home)
 
 *Open-source weight and body metrics tracker, with support for Bluetooth scales*
 
@@ -21,5 +21,6 @@
   * [Xiaomi](Xiaomi-Bluetooth-Mi-Scale)
 * [Implemented body metric estimations](Body-metric-estimations)
 * [Useful import scripts](Useful-import-scripts)
+* [openScale sync](openScale-sync)
 
 

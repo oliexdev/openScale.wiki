@@ -1,4 +1,4 @@
-# ![openScale sync logo](https://github.com/oliexdev/openScale/blob/master/docs/sync/openscale_sync.png) openScale sync
+# ![openScale sync logo](https://raw.githubusercontent.com/oliexdev/openScale/master/docs/sync/openscale_sync.png) openScale sync
 
 _Synchronize your openScale measurements with external services_
 
@@ -16,7 +16,7 @@ _Synchronize your openScale measurements with external services_
 
 # Privacy
 
-Please read the full privacy policy of the openScale sync app [here](https://github.com/oliexdev/openScale/wiki/openScale-sync-Privacy-Policy).
+Please read the full privacy policy of the openScale sync app [here](https://github.com/oliexdev/openScale-sync/wiki/Privacy-Policy).
 
 # License
 

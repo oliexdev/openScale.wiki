@@ -1,7 +1,7 @@
 <!-- 
 <p align="center">
-<a href="../raw/master/docs/screens/screen_graph.png" target="_blank">
-<img src='../raw/master/docs/screens/screen_graph.png' width='300px' alt='missing' /> </a> <br>
+<a href="../raw/master/docs/screens/2_chart.png" target="_blank">
+<img src='../raw/master/docs/screens/2_chart.png' width='300px' alt='missing' /> </a> <br>
 <sub>Caption</sub>
 </p>
 -->
@@ -25,7 +25,7 @@
 
 ## Support for Bluetooth 4.x
 
-Nowadays all smartphones support Bluetooth 4.x and no longer Bluetooth 3.x, so I replaced the HC-05 Bluetooth 3.x module with the HM-10 Bluetooth module, see figure 7.1 and figure 7.2. Be aware that there are different HM-10 modules that have different subsets of AT commands. The version I used is called [HM-10S-A](http://www.jnhuamao.cn/bluetooth.asp).
+Nowadays all smartphones support Bluetooth 4.x and no longer Bluetooth 3.x, so I replaced the HC-05 Bluetooth 3.x module with the HM-10 Bluetooth module, see figures 7.1 and 7.2. Be aware that there are different HM-10 modules that have different subsets of AT commands. The version I used is called [HM-10S-A](http://www.jnhuamao.cn/bluetooth.asp).
 
 <table border="0">
   <tr>
@@ -45,7 +45,7 @@ Nowadays all smartphones support Bluetooth 4.x and no longer Bluetooth 3.x, so I
   </tr>
 </table>
 
-Luckily, we don't need to change anything because we can use the same pins as for the HC-05. For the HM-10 configuration we can also use the same Arduino sketch and parameters as in the chapter [Connecting a HC-05 Bluetooth module](Custom-Bluetooth-Scale/_edit#connecting-a-hc-05-bluetooth-module-to-a-tablet) (only change "both NL & CR" back to "no line ending"). It is even slightly easier because we no longer have to pull a KEY pin high. You can find the AT commands in the [HM-10 manual](../blob/master/docs/custom_scale/hm_10/HM_10_Manual.pdf). For example, to change the Bluetooth device name to `openScale`, send the AT command `AT+NAMEopenScale` to the HM-10 module.
+Luckily, we don't need to change anything because we can use the same pins as for the HC-05. For the HM-10 configuration we can also use the same Arduino sketch and parameters as in the chapter [Connecting a HC-05 Bluetooth module](Custom-Bluetooth-Scale#connecting-a-hc-05-bluetooth-module-to-a-tablet) (only change "both NL & CR" back to "no line ending"). It is even slightly easier because we no longer have to pull a KEY pin high. You can find the AT commands in the [HM-10 manual](../blob/master/docs/custom_scale/hm_10/HM_10_Manual.pdf). For example, to change the Bluetooth device name to `openScale`, send the AT command `AT+NAMEopenScale` to the HM-10 module.
 
 
 ## Reducing the power consumption
@@ -121,7 +121,7 @@ To minimize the power consumption a bit more I desoldered the power LED on the A
 | Active |        48mA       |
 |  Sleep |       0.035mA     |
 
-So in the end I could power the Arduino for around 3 years with the 4 AAA batteries (960mAh). To power down all external modules, such as the Bluetooth, EEPROM and RTC module, while the Arduino is in sleep mode, I used an external [BC546 NPN Transistor](../raw/master/docs/bc546_transistor/bc546_datasheetpdf) as a switch. I connected the transistor as in figure 6.1 or figure 2.4.
+So in the end I could power the Arduino for around 3 years with the 4 AAA batteries (960mAh). To power down all external modules, such as the Bluetooth, EEPROM and RTC module, while the Arduino is in sleep mode, I used an external [BC546 NPN Transistor](../raw/master/docs/custom_scale/bc546_transistor/bc546_datasheetpdf) as a switch. I connected the transistor as in figure 6.1 or figure 2.4.
 
 <p align="center">
 <a href="../raw/master/docs/custom_scale/bc546_transistor/bc546_schematic.png" target="_blank">
@@ -198,7 +198,7 @@ Note in figure 2.4 that I power the bathroom scale with the 4 AAA batteries. So 
 
 ## Adding external I²C EEPROM
 
-For temporarily storing the measured values, even if the power supply is disconnected, I used an external [512 Kbit I²C EEPROM 24LC512](../raw/master/docs/eeprom_24lc512/24lc512_datasheet.pdf), see figure 5.2-5.3.
+For temporarily storing the measured values, even if the power supply is disconnected, I used an external [512 Kbit I²C EEPROM 24LC512](../raw/master/docs/custom_scale/eeprom_24lc512/24lc512_datasheet.pdf), see figures 5.2-5.3.
 
 <table border="0">
   <tr>
@@ -373,7 +373,7 @@ New measured values will now simply overwrite the old stored values.
 
 I need a real time clock (RTC) module to always get the correct time and date, even if the Arduino is in deep sleep mode. First I used the [Tiny RTC I²C module](https://www.google.com/search?q=tiny+rtc+i2c+module) that has the DS1307 chip on it, but somehow my Tiny RTC board always lost the time when the power supply was disconnected. I measured the battery voltage of the Tiny RTC but it was okay. I guess I ordered a faulty module. 
 
-This time I bought a different [I²C RTC module](http://www.roboter-bausatz.de/31/rtc-ds3231-echtzeituhr-modul) which has a DS3231 chip on it, see figure 4.1 and 4.2. I connected the module like in the schematic in figure 2.4.
+This time I bought a different [I²C RTC module](http://www.roboter-bausatz.de/31/rtc-ds3231-echtzeituhr-modul) which has a DS3231 chip on it, see figures 4.1 and 4.2. I connected the module like in the schematic in figure 2.4.
 
 <table border="0">
   <tr>
@@ -486,7 +486,7 @@ To change the default parameters I had to send AT commands to the Bluetooth modu
 |  RXD  |         8        |
 |  KEY  |         6        |
 
-The KEY pin has to be pulled high to enter the AT mode of the HC-05 Bluetooth module. Sometimes the KEY pin is not on the breakout board. If that is the case you have to solder a wire directly to pin 34 on the HC-05 module, see the [HC-05 Manual](../raw/master/docs/hc_05/HC_05_Manual.pdf) for more details. The default baud rate in AT command mode is 38400 bits/s. Use the following sketch to configure the HC-05 Bluetooth module:
+The KEY pin has to be pulled high to enter the AT mode of the HC-05 Bluetooth module. Sometimes the KEY pin is not on the breakout board. If that is the case you have to solder a wire directly to pin 34 on the HC-05 module, see the [HC-05 Manual](../raw/master/docs/custom_scale/hc_05/HC_05_Manual.pdf) for more details. The default baud rate in AT command mode is 38400 bits/s. Use the following sketch to configure the HC-05 Bluetooth module:
 
 ```C
 #include <Wire.h>
@@ -520,7 +520,7 @@ void loop()
 }
 ```
 
-If you are successfully in the AT mode, the HC-05 Bluetooth module LED blinks every 2 seconds. Open the Serial Monitor in the Arduino IDE under Tools->Serial Monitor. Change "no line ending" to "both NL & CR", found just beside the baud rate. Now you can send a test command with `AT`; if everything works fine you should receive an `OK`. The following is a short summary of the most important AT commands from the available [HC-05 AT Commands](../raw/master/docs/hc_05/HC_05_AT_Commands.pdf):
+If you have successfully entered the AT mode, the HC-05 Bluetooth module LED blinks every 2 seconds. Open the Serial Monitor in the Arduino IDE under Tools->Serial Monitor. Change "no line ending" to "both NL & CR", found just beside the baud rate. Now you can send a test command with `AT`; if everything works fine you should receive an `OK`. The following is a short summary of the most important AT commands from the available [HC-05 AT Commands](../raw/master/docs/custom_scale/hc_05/HC_05_AT_Commands.pdf):
 
 | AT command | Response | Parameter | Comment |
 |:----------:|:--------:|:---------:|:-------:|
@@ -624,7 +624,7 @@ void setup()
 }
 ```
 
-After I finished the initialization I had to read the signals in the `loop()` function. As you can see in figure 1.12-1.23 the signal width is 400kHz (2.5ms). It's much slower than the Arduino Pro Mini with 8MHz (0.000125ms). But beware: using the `digitalRead` command in the Arduino library is relatively slow. For this reason I made my own function that reads the ports directly from the microprocessor. This also makes sure that I definitely read all signals at (almost) the same time.
+After I finished the initialization I had to read the signals in the `loop()` function. As you can see in figures 1.12-1.23 the signal has a period of 2.5ms (400Hz). That is much slower than the Arduino Pro Mini running at 8MHz (0.000125ms per cycle). But beware: using the `digitalRead` command in the Arduino library is relatively slow. For this reason I made my own function that reads the ports directly from the microprocessor. This also makes sure that I definitely read all signals at (almost) the same time.
 
 ```C
 ...
@@ -785,9 +785,8 @@ char decode_seg(int seg_x[4], int seg_y[4])
 }
 ``` 
 
-As you may notice I did a right shift in the decoding table, so now the used decoding table looks like:
+As you may notice I did a right shift in the decoding table, so the decoding table now looks like this:
 
-<th>
 <table>
   <tr>
     <th>Cycle No.<br></th>
@@ -935,7 +934,7 @@ To gain access to the inside of the scale I only had to unscrew a few screws on 
 </table>
 
 
-Because I couldn't identify the name of the microprocessor used and I also didn't have access to the microprocessor’s pins, I had only two options left to read the measurements from the scale. One option was to read the raw values from the sensors and do the weight calculation and the impedance calculation on my own. The other option was to decode the scale's display. The idea of the second option was that all calculations of the body analysis are done by the scale as usual and you only had to decode the scale's display with an attached microprocessor. The first option was too complicated and the chance that I would do something wrong with the calculation was too high, so I tried the second option.
+Because I couldn't identify the name of the microprocessor used and I also didn't have access to the microprocessor's pins, I had only two options left to read the measurements from the scale. One option was to read the raw values from the sensors and do the weight calculation and the impedance calculation on my own. The other option was to decode the scale's display. The idea of the second option was that all calculations of the body analysis are done by the scale as usual and you only had to decode the scale's display with an attached microprocessor. The first option was too complicated and the chance that I would do something wrong with the calculation was too high, so I tried the second option.
 
 The first step was to connect all pins that are routed to the display connector with wires. Luckily, on the circuit board there are testing points for the display, which you can perfectly use for soldering a wire on. I recommend using enamelled copper wire because it's very thin and you can solder it very easily. You can see my result in figures 1.5-1.9.
 
@@ -993,7 +992,7 @@ The next step is to analyse the signals that control the display. I had the oppo
 <sub><b>Figure 1.11: The 16  digital channels oscilloscope for analysing the signals</b></sub>
 </p>
 
-Because I couldn’t connect all display connector pins to the oscilloscope I left pin 1 and pin 2 unconnected. So I had the following pin mapping:
+Because I couldn't connect all display connector pins to the oscilloscope I left pin 1 and pin 2 unconnected. So I had the following pin mapping:
 
 | display pin | oscilliscope | label      |
 |:-----------:|:------------:|:----------:|
@@ -1016,7 +1015,7 @@ Because I couldn’t connect all display connector pins to the oscilloscope I le
 |      17     |      D14     | C1         |
 |      18     |      D15     | C0         |
 
-The question for the reverse engineering process was how the signals would respond when a value on the display changed. Could I find some logic behind the signal changes? When I turned on the scale the first observation was that not all pins are active and that four pins (D12-D15) always had the same repeating pattern, no matter which value was being displayed. So these four pins must be the cycle pins for a serial communication. The second observation was that when the first digit of the four digit scale was displaying a value, D0 and D1 were active. When two digits are displaying some values then the signals D0-D3 were active, for three digits D0-D5 and for four digits D0-D7. The obvious conclusion was that a pair of two signals is used to display a digit on the scale. In short, I knew that a command is four cycles long. I also knew that pins D0 and D1 are used for displaying the first digit. So the display controller uses 2x4 Bit = 8 Bit to represent a digit. If I could decode this 8 Bit word, I would be able to decode the other signals too. The next step was to look at the behaviour of the two signals D0 and D1 when different digits (0-9) are shown on the scale’s display. The best way to display each digit on the display was by pushing the up or down button of the scale to get into the selection mode of the scale. In this mode I was able to click through the values “P-01” to “P-09”. The corresponding recorded signals are shown in figure 1.12-1.20. Note that the valid signals are near the right side of the signal diagram because on the left side old signals could still be visible. 
+The question for the reverse engineering process was how the signals would respond when a value on the display changed. Could I find some logic behind the signal changes? When I turned on the scale the first observation was that not all pins are active and that four pins (D12-D15) always had the same repeating pattern, no matter which value was being displayed. So these four pins must be the cycle pins for a serial communication. The second observation was that when the first digit of the four digit scale was displaying a value, D0 and D1 were active. When two digits are displaying some values then the signals D0-D3 were active, for three digits D0-D5 and for four digits D0-D7. The obvious conclusion was that a pair of two signals is used to display a digit on the scale. In short, I knew that a command is four cycles long. I also knew that pins D0 and D1 are used for displaying the first digit. So the display controller uses 2x4 Bit = 8 Bit to represent a digit. If I could decode this 8 Bit word, I would be able to decode the other signals too. The next step was to look at the behaviour of the two signals D0 and D1 when different digits (0-9) are shown on the scale's display. The best way to display each digit on the display was by pushing the up or down button of the scale to get into the selection mode of the scale. In this mode I was able to click through the values “P-01” to “P-09”. The corresponding recorded signals are shown in figure 1.12-1.20. Note that the valid signals are near the right side of the signal diagram because on the left side old signals could still be visible. 
 
 <table border="0">
   <tr>
@@ -1108,7 +1107,7 @@ The question for the reverse engineering process was how the signals would respo
   </tr>
 </table>
 
-For decoding the 8 Bit word I compared the recorded signals. I first chose two numbers that differ only in one segment of the seven segment display. For example the digits 5 and 6 differ only in segment g, see figure 1.24. If you compare the corresponding signals in figure 1.16 and 1.17 you will see that only one bit on pin D1 has changed. So I knew that the cycle no. 1 bit on pin D1 was for segment g of the seven segment display. Another example was the signal difference between digit 6 (figure 1.17) and 8 (figure 1.19). Only the cycle no. 3 bit on pin D0 has changed. Therefore this bit was responsible for turning segment b on or off. After I did this kind of comparison with all digits (it’s like playing Sudoku) I finally got the following decoding table:
+For decoding the 8 Bit word I compared the recorded signals. I first chose two numbers that differ only in one segment of the seven segment display. For example the digits 5 and 6 differ only in segment g, see figure 1.24. If you compare the corresponding signals in figure 1.16 and 1.17 you will see that only one bit on pin D1 has changed. So I knew that the cycle no. 1 bit on pin D1 was for segment g of the seven segment display. Another example was the signal difference between digit 6 (figure 1.17) and 8 (figure 1.19). Only the cycle no. 3 bit on pin D0 has changed. Therefore this bit was responsible for turning segment b on or off. After I did this kind of comparison with all digits (it's like playing Sudoku) I finally got the following decoding table:
 
 <table>
   <tr>
@@ -1144,7 +1143,7 @@ For decoding the 8 Bit word I compared the recorded signals. I first chose two n
 </table>
 8-Bit word decoding table
 </th>
-
+  </tr>
 </table>
 
 ## How it started ...

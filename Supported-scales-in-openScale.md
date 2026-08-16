@@ -4,14 +4,13 @@
 > - I do **not own** every scale.  
 > - openScale is an **open-source, community-driven project**.  
 > - Some scales may be **incompatible**, and I cannot guarantee that all features will work.  
-> - openScale relies on user contributions; if you can help with testing or implementing support, **pull requests are very welcome**.  
 > - Please understand that this project is maintained **voluntarily**, and there is **no official warranty or support**.  
 > - Users should have **realistic expectations**: not every scale will work perfectly, and encountering issues is normal.
-> - Bluetooth protocols can **change at any time**, some cheap scales may be **poorly implemented by the manufacturer**. 
-> - Contributions are always welcome! If you can help test scales, improve support, or fix issues, please submit a pull request.
+> - Bluetooth protocols can **change at any time**, and some cheap scales are **poorly implemented by the manufacturer**.
+> - openScale relies on user contributions. If you can help test scales, improve support, or fix issues, **pull requests are very welcome**.
 
 > [!NOTE]
-> If you want to help to support your Bluetooth scale please read [How to support a new scale](How-to-support-a-new-scale) for further information.
+> If you want to help support your Bluetooth scale, please read [How to support a new scale](How-to-support-a-new-scale) for further information.
 
 <table>
 <tr>
@@ -54,15 +53,15 @@
 <td align="center">&#10003;</td>
 <td align="center">&#10003;</td>
 <td align="center">&#10003;</td>
-<td>assigned user name on the scale and in openScale have to be the same, see 
-<a href="Frequently-Asked-Questions-(FAQ)#how-do-i-get-on-my-sbf70-scale-the-body-metrics-water-muscle-fat-percentage">FAQ</a></td>
+<td>the assigned user name on the scale and in openScale have to be the same, see 
+<a href="Frequently-Asked-Questions-(FAQ)#how-do-i-get-the-body-metrics-water-muscle-fat-percentage-on-my-sbf70-scale">FAQ</a></td>
 </tr>
 <tr>
 <td>Digoo DG-S038H</td>
 <td align="center">o</td>
 <td align="center">n/a</td>
 <td align="center">&#10003;</td>
-<td>Initialisation process needs to be reverse engineered. Currently you have to use one time the vendors app to initialise the scale.</td>
+<td>Initialisation process needs to be reverse engineered. Currently you have to use the vendor's app once to initialise the scale.</td>
 </tr>
 <tr>
 <td>Yunmai Mini / Yunmai Premium</td>
@@ -118,8 +117,8 @@
 <td align="center">&#10003;</td>
 <td align="center">&#10003;</td>
 <td align="center">&#10003;</td>
-<td>assigned user name on the scale and in openScale have to be the same, see 
-<a href="Frequently-Asked-Questions-(FAQ)#how-do-i-get-on-my-sbf70-scale-the-body-metrics-water-muscle-fat-percentage">FAQ</a></td>
+<td>the assigned user name on the scale and in openScale have to be the same, see 
+<a href="Frequently-Asked-Questions-(FAQ)#how-do-i-get-the-body-metrics-water-muscle-fat-percentage-on-my-sbf70-scale">FAQ</a></td>
 </tr>
 <tr>
 <td>Runtastic Libra</td>
@@ -182,7 +181,7 @@
 <td align="center">&#10003;</td>
 <td align="center">n/a</td>
 <td align="center">&#10003;</td>
-<td>Used Trisa Body Analyze body measurement library until original <a href="https://github.com/oliexdev/openScale/issues/373">QN scale library</a> is full reverse engineered</td>
+<td>Uses the Trisa Body Analyze body measurement library until the original <a href="https://github.com/oliexdev/openScale/issues/373">QN scale library</a> is fully reverse engineered</td>
 </tr>
 <tr>
 <td>Beurer BF105, BF500, BF600, BF850, BF915, BF950 and Silvercrest SBF76 / SBF77, Sanitas SBF 72</td>
@@ -215,7 +214,7 @@
 </table>
 &#10003; : supported in openScale <br>
 o : supported by the scale but still needs to be reverse engineered<br>
-n/a : not available on the scale 
+n/a : not available on the scale
 
 <!-- DivTable.com -->
 
@@ -281,7 +280,6 @@ _Please select a scale for further information_
 </th>
 
   </tr>
-</tr>
 
 <tr>
 <th>
@@ -387,6 +385,7 @@ _Please select a scale for further information_
 </th>
 </tr>
 
+<tr>
 <th>
 <img src='../raw/master/docs/scales/elektra_care.jpg' width='300px' alt='image missing' /> <br>
 <sub>Elektra Care</sub>

@@ -7,31 +7,31 @@ Adding support for a new Bluetooth scale in openScale is a two-part process: fir
 
 ## Part 1: Analyzing the Bluetooth Protocol
 
-Before writing code, you must understand how the scale communicates. The key is to capture the Bluetooth traffic between the scale and its official manufacturer's app. For a general introduction to Bluetooth reverse engineering, see the [Gadgetbridge Bluetooth Development Guide](https://gadgetbridge.org/internals/development/bluetooth/)
+Before writing code, you must understand how the scale communicates. The key is to capture the Bluetooth traffic between the scale and its official manufacturer's app. For a general introduction to Bluetooth reverse engineering, see the [Gadgetbridge Bluetooth Development Guide](https://gadgetbridge.org/internals/development/bluetooth/).
 
-1. **Discover the Bluetooth services and characteristic**
-   - Enable File Logging in the openScale app, go to `Settings > General` and enable the `File logging` option.
-   - Add the Scale as a Debug Device, go to `Settings > Bluetooth` and find your scale in the list. Tap the three-dot menu to its right and select `Save as debug device`. This assigns the generic `Debug GATT` handler to it.
-   - Capture the Bluetooth services and characteristic, return to the openScale `Overview` screen and tap the Bluetooth icon in the top bar to initiate a connection to your debug device.
-   - Export and Analyze the Log, go back to `Settings > General`, tap the `Export log file` button. This will create a shareable `.txt` file.
-   - Open this log file. It will contain a list of all discovered services and characteristics
+1. **Discover the Bluetooth services and characteristics**
+   - **Enable file logging** in the openScale app: go to `Settings > General` and enable the `File logging` option.
+   - **Add the scale as a debug device**: go to `Settings > Bluetooth` and find your scale in the list. Tap the three-dot menu to its right and select `Save as debug device`. This assigns the generic `Debug GATT` handler to it.
+   - **Capture the services and characteristics**: return to the openScale `Overview` screen and tap the Bluetooth icon in the top bar to initiate a connection to your debug device.
+   - **Export the log**: go back to `Settings > General` and tap the `Export log file` button. This will create a shareable `.txt` file.
+   - Open this log file. It will contain a list of all discovered services and characteristics.
 
 
 2. **Enable Bluetooth HCI Snoop Log**  
    - In Android Developer Options, enable **Bluetooth HCI snoop log**.  
    - Toggle Bluetooth off and on to start logging.
 
-2. **Capture Traffic**  
+3. **Capture Traffic**  
    - Use the manufacturer's app to weigh yourself multiple times.  
    - Record the exact weight and any other metrics (e.g., body fat, water percentage) along with timestamps.  
-   - Repeat for several various measurements to capture varied data along with the user information (age, activity level, height and so on)
+   - Repeat this for several different measurements to capture varied data, along with the user information (age, activity level, height and so on).
 
-3. **Extract the Log File**  
+4. **Extract the Log File**  
    - Disable the HCI snoop log.  
    - The `btsnoop_hci.log` file is usually located in `/data/misc/bluetooth/logs`.  
    - Use `adb bugreport` to extract it as a zip file.
 
-4. **Analyze the Log**  
+5. **Analyze the Log**  
    - Open the `.log` file with Wireshark.  
    - Look for relevant Bluetooth packets:  
      - Search for recorded weight values (often hexadecimal, sometimes scaled by 10 or 100, e.g., 75.5 kg → 7550).  
@@ -39,16 +39,16 @@ Before writing code, you must understand how the scale communicates. The key is 
 
 **Questions to answer:**  
  - What are the key Service and Characteristic UUIDs? You'll need them for reading, writing, and subscribing to notifications.
- - What commands does the app send to the scale? Look for `Write` requests. What do their byte payloads mean (start measurement, sync user profile)
- - In what format does the scale send its data? Look at the `Handle Value Notification` or `Indication` packets. Analyze the byte payload structure to decode weight, impedance, and other values
+ - What commands does the app send to the scale? Look for `Write` requests. What do their byte payloads mean (start measurement, sync user profile)?
+ - In what format does the scale send its data? Look at the `Handle Value Notification` or `Indication` packets. Analyze the byte payload structure to decode weight, impedance, and other values.
 
 ---
 
 ## Part 2: Implementing the ScaleDeviceHandler
 
-Once you decode the protocol, you can implement the handler. `ScaleDeviceHandler` encapsulates all device-specific logic.
+Once you have decoded the protocol, you can implement the handler. `ScaleDeviceHandler` encapsulates all device-specific logic.
 
-### 1. Create a New Handler File
+## 1. Create a New Handler File
 
 In `app/src/main/java/com/health/openscale/core/bluetooth/scales/`, create a Kotlin file, e.g., `MyNewScaleHandler.kt`.
 
@@ -58,6 +58,7 @@ package com.health.openscale.core.bluetooth.scales
 import com.health.openscale.core.bluetooth.data.ScaleMeasurement
 import com.health.openscale.core.bluetooth.data.ScaleUser
 import com.health.openscale.core.service.ScannedDeviceInfo
+import java.util.Date
 import java.util.UUID
 
 class MyNewScaleHandler : ScaleDeviceHandler() {
@@ -147,9 +148,12 @@ override fun onNotification(characteristic: UUID, data: ByteArray, user: ScaleUs
         val weightRaw = (data[3].toInt() and 0xFF shl 8) or (data[2].toInt() and 0xFF)
         val weight = weightRaw / 100.0f
 
-        // Create a ScaleMeasurement object.
+        // Create a ScaleMeasurement object. The weight must always be in kg.
+        // If the scale sends a timestamp of its own, decode it and use it here;
+        // otherwise fall back to the current time.
         val measurement = ScaleMeasurement()
         measurement.weight = weight
+        measurement.dateTime = Date()
 
         // The scale might send multiple "live" weight updates.
         // You need to identify when the measurement is final or "stable".
@@ -171,18 +175,22 @@ override fun onNotification(characteristic: UUID, data: ByteArray, user: ScaleUs
 
 To make openScale aware of your new handler, you must add it to the list of known handlers in `ScaleFactory.kt`.
 
-Open `app/src/main/java/com/health/openscale/core/bluetooth/ScaleFactory.kt` and add an instance of your new handler to the `modernKotlinHandlers` list. It's good practice to add it near the top.
+Open `app/src/main/java/com/health/openscale/core/bluetooth/ScaleFactory.kt` and add an instance of your new handler to the list returned by `createHandlers()`. It's good practice to add it near the top.
 
 ```kotlin
 // In ScaleFactory.kt
 
-private val modernKotlinHandlers: List<ScaleDeviceHandler> = listOf(
+@VisibleForTesting
+internal fun createHandlers(): List<ScaleDeviceHandler> = listOf(
     MyNewScaleHandler(), // Add your handler here
     RenphoES26BBHandler(),
     YunmaiHandler(isMini = false),
     // ... other handlers
 )
 ```
+
+> [!IMPORTANT]
+> The order matters: `ScaleFactory` picks the **first** handler whose `supportFor` returns a non-null result. A matcher that is too broad (for example one that matches on a very short name prefix) will steal devices from handlers further down the list. `ScaleFactoryTest` in `app/src/test` guards the registry as a whole against exactly that, so run `./gradlew test` after adding your handler.
 
 ## 6. Compile and Test
 
@@ -192,7 +200,7 @@ Compile and run the app on your Android device.
 2. Tap the search button to scan for devices.
 3. If your `supportFor` implementation is correct, your scale should appear in the list with the `displayName` you specified.
 4. Select it, attempt to connect, and step on the scale.
-5. Use Logcat in Android Studio to monitor the log messages (filtered by your handler's TAG) or log using the in app logging under `Settings->General->File Logging`. This is essential for debugging your connection and parsing logic.
+5. Use Logcat in Android Studio to monitor the log messages (filtered by your handler's TAG), or use the in-app logging under `Settings > General > File logging`. This is essential for debugging your connection and parsing logic.
 
 ## 7. Contributing Your Handler
 
