@@ -22,93 +22,93 @@
 > [!NOTE]
 > If you want to help support your Bluetooth scale, please read [How to support a new scale](How-to-support-a-new-scale) for further information.
 
-| Scale | Connection | Body metrics | History data | Live weight | Other capabilities | Remarks |
-|---|---|---|---|---|---|---|
-| 1BODY CONNECT | BLE (connect) | &#10003; | &#10003; | n/a | time sync, user sync (o) | - |
-| 1byone (classic) | BLE (connect) | &#10003; | &#10003; | &#10003; | time sync, unit config | - |
-| 1byone (new) | BLE (connect) | &#10003; | &#10003; | &#10003; | unit config | - |
-| 1X-LINE | BLE (connect) | &#10003; | &#10003; | n/a | time sync, user sync (o) | - |
-| AAA-series Broadcast Scale (AAA002) | BLE (broadcast) | n/a | n/a | &#10003; | - | - |
-| Active Era BF-06 | BLE (connect) | &#10003; | &#10003; | &#10003; | time sync | - |
-| Belter / Ebelter Body Fat-B2 (EF-916B4) | BLE (connect) | &#10003; | n/a | &#10003; | - | - |
-| Beurer BF105/720 | BLE (connect) | &#10003; | n/a | &#10003; | time sync, user sync, battery | - |
-| Beurer BF450 | BLE (connect) | &#10003; | &#10003; | &#10003; | time sync (o), user sync (o), unit config (o), battery (o) | - |
-| Beurer BF500 | BLE (connect) | &#10003; | n/a | &#10003; | time sync, user sync, battery | - |
-| Beurer BF600 | BLE (connect) | &#10003; | n/a | &#10003; | time sync, user sync, battery | - |
-| Beurer BF700/800 / Runtastic Libra | BLE (connect) | &#10003; | &#10003; | &#10003; | time sync, user sync, unit config, battery | - |
-| Beurer BF710 | BLE (connect) | &#10003; | &#10003; | &#10003; | time sync, user sync, unit config, battery | - |
-| Beurer BF915 | BLE (connect) | &#10003; | n/a | n/a | time sync, user sync, battery | - |
-| Beurer BF950 | BLE (connect) | &#10003; | n/a | &#10003; | time sync, user sync, battery | - |
-| Cult Smart Scale Pro | BLE (connect) | &#10003; | n/a | &#10003; | battery (o) | - |
-| Custom openScale | BLE (connect) | &#10003; | &#10003; | &#10003; | time sync | See [here](Custom-Bluetooth-Scale) for a tutorial |
-| Debug | BLE (connect) | n/a | n/a | n/a | - | Not a scale: assign it to a device to record its GATT services for reverse engineering |
-| Digoo DG-SO38H (Mengii) | BLE (connect) | &#10003; | n/a | &#10003; | user sync, unit config | Initialisation process needs to be reverse engineered. Currently you have to use the vendor's app once to initialise the scale. |
-| Dr. Trust SSW532 | BLE (connect) | &#10003; | n/a | &#10003; | user sync | - |
-| EEBBL Body Fat Scale (P1) - 8-electrode | BLE (connect) | &#10003; | n/a | &#10003; | time sync, user sync, unit config | - |
-| ES-CS20M / ES-32MD | BLE (connect) | &#10003; | n/a | &#10003; | - | Uses the Trisa Body Analyze body measurement library until the original [QN scale library](https://github.com/oliexdev/openScale/issues/373) is fully reverse engineered |
-| Etekcity Fit 8S | BLE (broadcast) | &#10003; | n/a | &#10003; | - | - |
-| Etekcity Smart Fitness Scale | BLE (connect) | &#10003; | n/a | &#10003; | unit config | - |
-| Eufy A1 | BLE (connect) | &#10003; | &#10003; | &#10003; | time sync, unit config | - |
-| Eufy C1 | BLE (connect) | &#10003; | &#10003; | &#10003; | time sync, unit config | - |
-| Eufy C20 (T9130) | BLE (broadcast) | &#10003; | o | &#10003; | - | - |
-| Eufy P1 | BLE (connect) | &#10003; | &#10003; | &#10003; | time sync, unit config | - |
-| Eufy Smart Scale P2/P2 Pro | BLE (connect) | &#10003; | n/a | &#10003; | - | - |
-| Excelvan CF36xBLE | BLE (connect) | &#10003; | n/a | &#10003; | user sync, unit config | - |
-| Exingtech Y1 (VScale) | BLE (connect) | &#10003; | n/a | n/a | user sync | - |
-| FitTrack Dara 2.0 | BLE (connect) | &#10003; | n/a | &#10003; | time sync (o), user sync (o), unit config (o) | - |
-| Hesley (YunChen) | BLE (connect) | &#10003; | n/a | n/a | - | - |
-| Hoffen BBS-8107 | BLE (connect) | &#10003; | n/a | n/a | user sync, unit config | - |
-| Honor Smart Scale (CH100S) | BLE (connect) | &#10003; | &#10003; | n/a | time sync, user sync | - |
-| Huawei AH100 | BLE (connect) | &#10003; | o | n/a | time sync, user sync | - |
-| Huawei CH100 | BLE (connect) | &#10003; | o | n/a | time sync, user sync | - |
-| HUAWEI Scale 2 Pro | BLE (connect) | &#10003; | &#10003; | &#10003; | time sync, user sync (o), unit config (o) | - |
-| HUAWEI Scale 3 | BLE (connect) | &#10003; | &#10003; | &#10003; | time sync, user sync (o), unit config (o) | - |
-| HUAWEI Scale 3 Pro | BLE (connect) | &#10003; | &#10003; | &#10003; | time sync, user sync (o), unit config (o) | - |
-| iHealth HS3 | Bluetooth Classic | n/a | n/a | &#10003; | - | - |
-| Inlife | BLE (connect) | &#10003; | n/a | &#10003; | user sync | - |
-| Keep S3 | BLE (connect) | &#10003; | n/a | &#10003; | time sync, user sync, unit config, battery (o) | - |
-| Medisana BS430 | BLE (connect) | &#10003; | n/a | &#10003; | time sync | - |
-| Medisana BS444/BS440 | BLE (connect) | &#10003; | n/a | &#10003; | time sync | - |
-| OKOK V11 | BLE (broadcast) | n/a | n/a | &#10003; | - | - |
-| OKOK V20 | BLE (broadcast) | o | n/a | &#10003; | - | - |
-| OKOK VF0 | BLE (broadcast) | n/a | n/a | &#10003; | - | - |
-| Omron BCM-500 | BLE (connect) | &#10003; | &#10003; | n/a | - | - |
-| Omron HBF-222T | BLE (connect) | &#10003; | &#10003; | n/a | - | - |
-| Omron HBF-227T | BLE (connect) | &#10003; | &#10003; | n/a | - | - |
-| Omron HBF-228T | BLE (connect) | &#10003; | &#10003; | n/a | - | - |
-| Omron HBF-230T | BLE (connect) | &#10003; | &#10003; | n/a | - | - |
-| Omron HBF-702T | BLE (connect) | &#10003; | &#10003; | n/a | - | - |
-| Omron KRD-703T | BLE (connect) | &#10003; | &#10003; | n/a | - | - |
-| Omron VIVA | BLE (connect) | &#10003; | &#10003; | n/a | - | - |
-| QN Scale | BLE (connect) | &#10003; | n/a | &#10003; | time sync | - |
-| QN Scale (Broadcast) | BLE (broadcast) | n/a | n/a | &#10003; | - | - |
-| Realme Smart Scale | BLE (connect) | &#10003; | &#10003; | &#10003; | - | - |
-| Relaxmedic | BLE (connect) | &#10003; | n/a | &#10003; | user sync | - |
-| RENPHO ES-26BB-B | BLE (connect) | o | &#10003; | &#10003; | battery (o) | - |
-| RENPHO ES-WBE28 | BLE (connect) | o | n/a | n/a | time sync, user sync | - |
-| Robi S9 | BLE (connect) | n/a | n/a | &#10003; | - | - |
-| Runstar R5 | BLE (connect) | o | n/a | &#10003; | time sync, user sync, unit config | - |
-| Runstar R6 | BLE (connect) | o | &#10003; | &#10003; | - | - |
-| RyFit (云悦) Smart Scale | BLE (connect) | &#10003; | n/a | &#10003; | time sync | - |
-| Sanitas SBF70 / SilverCrest SBF75 / Crane | BLE (connect) | &#10003; | &#10003; | &#10003; | time sync, user sync, unit config, battery | The assigned user name on the scale and in openScale have to be the same, see [FAQ](Frequently-Asked-Questions-(FAQ)#how-do-i-get-the-body-metrics-water-muscle-fat-percentage-on-my-sbf70-scale) |
-| Sanitas SBF72 | BLE (connect) | &#10003; | n/a | n/a | time sync, user sync, battery | - |
-| Sanitas SBF73 | BLE (connect) | &#10003; | n/a | n/a | time sync, user sync, battery | - |
-| Scale Up | BLE (broadcast) | n/a | n/a | &#10003; | - | - |
-| Senssun Fat | BLE (connect) | &#10003; | n/a | n/a | time sync, user sync | - |
-| Sinocare | BLE (broadcast) | n/a | n/a | n/a | - | - |
-| Soehnle Scale | BLE (connect) | &#10003; | &#10003; | n/a | time sync, user sync, battery | - |
-| SWAN / Icomon (MGB) | BLE (connect) | &#10003; | n/a | &#10003; | time sync, user sync, unit config | - |
-| Taylor 5331891 BIA Scale | BLE (connect) | o | n/a | &#10003; | time sync (o), user sync (o), unit config (o) | - |
-| Trisa Body Analyze 4.0 | BLE (connect) | &#10003; | n/a | n/a | time sync | See [Trisa Body Analyze](Trisa-Body-Analyze) for the protocol |
-| Vitafit VT701 | BLE (connect) | &#10003; | n/a | &#10003; | - | - |
-| Weight Gurus Smart Scale 0376 | BLE (connect) | &#10003; | &#10003; | n/a | time sync, user sync, battery (o) | - |
-| Xiaomi Body Composition Scale S400 | BLE (broadcast) | &#10003; | n/a | &#10003; | - | See [#1297](https://github.com/oliexdev/openScale/pull/1297) for more details |
-| Xiaomi Body Composition Scale S800 | BLE (broadcast) | n/a | n/a | &#10003; | - | - |
-| Xiaomi Mi Scale v1 | BLE (connect) | n/a | &#10003; | &#10003; | time sync | No data on the scale is ever deleted |
-| Xiaomi Mi Scale v2 | BLE (connect) | &#10003; | &#10003; | &#10003; | time sync, unit config | - |
-| Yunmai Mini | BLE (connect) | &#10003; | o | n/a | time sync (o), user sync (o), unit config (o) | - |
-| Yunmai SE | BLE (connect) | &#10003; | o | n/a | time sync (o), user sync (o), unit config (o) | - |
-| Yunmai X | BLE (broadcast) | &#10003; | n/a | o | - | - |
+| Scale | Handler | Connection | Body metrics | History data | Live weight | Time sync | User sync | Unit config | Battery | Remarks |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1BODY CONNECT | [BodyConnectHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/BodyConnectHandler.kt) | BLE GATT | &#10003; | &#10003; | n/a | &#10003; | o | n/a | n/a | - |
+| 1byone (classic) | [OneByoneHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/OneByoneHandler.kt) | BLE GATT | &#10003; | &#10003; | &#10003; | &#10003; | n/a | &#10003; | n/a | - |
+| 1byone (new) | [OneByoneNewHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/OneByoneNewHandler.kt) | BLE GATT | &#10003; | &#10003; | &#10003; | n/a | n/a | &#10003; | n/a | - |
+| 1X-LINE | [BodyConnectHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/BodyConnectHandler.kt) | BLE GATT | &#10003; | &#10003; | n/a | &#10003; | o | n/a | n/a | - |
+| AAA-series Broadcast Scale (AAA002) | [AAAxHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/AAAxHandler.kt) | BLE Broadcast | n/a | n/a | &#10003; | n/a | n/a | n/a | n/a | - |
+| Active Era BF-06 | [ActiveEraBF06Handler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/ActiveEraBF06Handler.kt) | BLE GATT | &#10003; | &#10003; | &#10003; | &#10003; | n/a | n/a | n/a | - |
+| Belter / Ebelter Body Fat-B2 (EF-916B4) | [EbelterBodyFatB2Handler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/EbelterBodyFatB2Handler.kt) | BLE GATT | &#10003; | n/a | &#10003; | n/a | n/a | n/a | n/a | - |
+| Beurer BF105/720 | [StandardBeurerSanitasHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/StandardBeurerSanitasHandler.kt) | BLE GATT | &#10003; | n/a | &#10003; | &#10003; | &#10003; | n/a | &#10003; | - |
+| Beurer BF450 | [BeurerBF450Handler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/BeurerBF450Handler.kt) | BLE GATT | &#10003; | &#10003; | &#10003; | o | o | o | o | - |
+| Beurer BF500 | [StandardBeurerSanitasHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/StandardBeurerSanitasHandler.kt) | BLE GATT | &#10003; | n/a | &#10003; | &#10003; | &#10003; | n/a | &#10003; | - |
+| Beurer BF600 | [StandardBeurerSanitasHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/StandardBeurerSanitasHandler.kt) | BLE GATT | &#10003; | n/a | &#10003; | &#10003; | &#10003; | n/a | &#10003; | - |
+| Beurer BF700/800 / Runtastic Libra | [BeurerSanitasHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/BeurerSanitasHandler.kt) | BLE GATT | &#10003; | &#10003; | &#10003; | &#10003; | &#10003; | &#10003; | &#10003; | - |
+| Beurer BF710 | [BeurerSanitasHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/BeurerSanitasHandler.kt) | BLE GATT | &#10003; | &#10003; | &#10003; | &#10003; | &#10003; | &#10003; | &#10003; | - |
+| Beurer BF915 | [SanitasSbf72Handler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/SanitasSbf72Handler.kt) | BLE GATT | &#10003; | n/a | n/a | &#10003; | &#10003; | n/a | &#10003; | - |
+| Beurer BF950 | [StandardBeurerSanitasHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/StandardBeurerSanitasHandler.kt) | BLE GATT | &#10003; | n/a | &#10003; | &#10003; | &#10003; | n/a | &#10003; | - |
+| Cult Smart Scale Pro | [CultSmartScaleProHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/CultSmartScaleProHandler.kt) | BLE GATT | &#10003; | n/a | &#10003; | n/a | n/a | n/a | o | - |
+| Custom openScale | [CustomOpenScaleHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/CustomOpenScaleHandler.kt) | BLE GATT | &#10003; | &#10003; | &#10003; | &#10003; | n/a | n/a | n/a | See [here](Custom-Bluetooth-Scale) for a tutorial |
+| Debug | [DebugGattHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/DebugGattHandler.kt) | BLE GATT | n/a | n/a | n/a | n/a | n/a | n/a | n/a | Not a scale: assign it to a device to record its GATT services for reverse engineering |
+| Digoo DG-SO38H (Mengii) | [DigooDGSO38HHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/DigooDGSO38HHandler.kt) | BLE GATT | &#10003; | n/a | &#10003; | n/a | &#10003; | &#10003; | n/a | Initialisation process needs to be reverse engineered. Currently you have to use the vendor's app once to initialise the scale. |
+| Dr. Trust SSW532 | [DrTrustSSW532Handler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/DrTrustSSW532Handler.kt) | BLE GATT | &#10003; | n/a | &#10003; | n/a | &#10003; | n/a | n/a | - |
+| EEBBL Body Fat Scale (P1) - 8-electrode | [EEBBLHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/EEBBLHandler.kt) | BLE GATT | &#10003; | n/a | &#10003; | &#10003; | &#10003; | &#10003; | n/a | - |
+| ES-CS20M / ES-32MD | [ESCS20MHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/ESCS20MHandler.kt) | BLE GATT | &#10003; | n/a | &#10003; | n/a | n/a | n/a | n/a | Uses the Trisa Body Analyze body measurement library until the original [QN scale library](https://github.com/oliexdev/openScale/issues/373) is fully reverse engineered |
+| Etekcity Fit 8S | [EtekcityFit8SHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/EtekcityFit8SHandler.kt) | BLE Broadcast | &#10003; | n/a | &#10003; | n/a | n/a | n/a | n/a | - |
+| Etekcity Smart Fitness Scale | [EtekcityESF551Handler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/EtekcityESF551Handler.kt) | BLE GATT | &#10003; | n/a | &#10003; | n/a | n/a | &#10003; | n/a | - |
+| Eufy A1 | [OneByoneHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/OneByoneHandler.kt) | BLE GATT | &#10003; | &#10003; | &#10003; | &#10003; | n/a | &#10003; | n/a | - |
+| Eufy C1 | [OneByoneHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/OneByoneHandler.kt) | BLE GATT | &#10003; | &#10003; | &#10003; | &#10003; | n/a | &#10003; | n/a | - |
+| Eufy C20 (T9130) | [EufyC20Handler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/EufyC20Handler.kt) | BLE Broadcast | &#10003; | o | &#10003; | n/a | n/a | n/a | n/a | - |
+| Eufy P1 | [OneByoneHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/OneByoneHandler.kt) | BLE GATT | &#10003; | &#10003; | &#10003; | &#10003; | n/a | &#10003; | n/a | - |
+| Eufy Smart Scale P2/P2 Pro | [EufyP2Handler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/EufyP2Handler.kt) | BLE GATT | &#10003; | n/a | &#10003; | n/a | n/a | n/a | n/a | - |
+| Excelvan CF36xBLE | [ExcelvanCF36xHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/ExcelvanCF36xHandler.kt) | BLE GATT | &#10003; | n/a | &#10003; | n/a | &#10003; | &#10003; | n/a | - |
+| Exingtech Y1 (VScale) | [ExingtechY1Handler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/ExingtechY1Handler.kt) | BLE GATT | &#10003; | n/a | n/a | n/a | &#10003; | n/a | n/a | - |
+| FitTrack Dara 2.0 | [FitTrackDaraHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/FitTrackDaraHandler.kt) | BLE GATT | &#10003; | n/a | &#10003; | o | o | o | n/a | - |
+| Hesley (YunChen) | [HesleyHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/HesleyHandler.kt) | BLE GATT | &#10003; | n/a | n/a | n/a | n/a | n/a | n/a | - |
+| Hoffen BBS-8107 | [HoffenBbs8107Handler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/HoffenBbs8107Handler.kt) | BLE GATT | &#10003; | n/a | n/a | n/a | &#10003; | &#10003; | n/a | - |
+| Honor Smart Scale (CH100S) | [HuaweiCH100SHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/HuaweiCH100SHandler.kt) | BLE GATT | &#10003; | &#10003; | n/a | &#10003; | &#10003; | n/a | n/a | - |
+| Huawei AH100 | [HuaweiAhCh100Handler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/HuaweiAhCh100Handler.kt) | BLE GATT | &#10003; | o | n/a | &#10003; | &#10003; | n/a | n/a | - |
+| Huawei CH100 | [HuaweiAhCh100Handler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/HuaweiAhCh100Handler.kt) | BLE GATT | &#10003; | o | n/a | &#10003; | &#10003; | n/a | n/a | - |
+| HUAWEI Scale 2 Pro | [HuaweiHagridWspHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/HuaweiHagridWspHandler.kt) | BLE GATT | &#10003; | &#10003; | &#10003; | &#10003; | o | o | n/a | - |
+| HUAWEI Scale 3 | [HuaweiHagridWspHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/HuaweiHagridWspHandler.kt) | BLE GATT | &#10003; | &#10003; | &#10003; | &#10003; | o | o | n/a | - |
+| HUAWEI Scale 3 Pro | [HuaweiHagridWspHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/HuaweiHagridWspHandler.kt) | BLE GATT | &#10003; | &#10003; | &#10003; | &#10003; | o | o | n/a | - |
+| iHealth HS3 | [IHealthHS3Handler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/IHealthHS3Handler.kt) | Classic SPP | n/a | n/a | &#10003; | n/a | n/a | n/a | n/a | - |
+| Inlife | [InlifeHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/InlifeHandler.kt) | BLE GATT | &#10003; | n/a | &#10003; | n/a | &#10003; | n/a | n/a | - |
+| Keep S3 | [KeepS3Handler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/KeepS3Handler.kt) | BLE GATT | &#10003; | n/a | &#10003; | &#10003; | &#10003; | &#10003; | o | - |
+| Medisana BS430 | [MedisanaBs44xHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/MedisanaBs44xHandler.kt) | BLE GATT | &#10003; | n/a | &#10003; | &#10003; | n/a | n/a | n/a | - |
+| Medisana BS444/BS440 | [MedisanaBs44xHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/MedisanaBs44xHandler.kt) | BLE GATT | &#10003; | n/a | &#10003; | &#10003; | n/a | n/a | n/a | - |
+| OKOK V11 | [OkOkHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/OkOkHandler.kt) | BLE Broadcast | n/a | n/a | &#10003; | n/a | n/a | n/a | n/a | - |
+| OKOK V20 | [OkOkHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/OkOkHandler.kt) | BLE Broadcast | o | n/a | &#10003; | n/a | n/a | n/a | n/a | - |
+| OKOK VF0 | [OkOkHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/OkOkHandler.kt) | BLE Broadcast | n/a | n/a | &#10003; | n/a | n/a | n/a | n/a | - |
+| Omron BCM-500 | [OmronWlcHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/OmronWlcHandler.kt) | BLE GATT | &#10003; | &#10003; | n/a | n/a | n/a | n/a | n/a | - |
+| Omron HBF-222T | [OmronWlcHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/OmronWlcHandler.kt) | BLE GATT | &#10003; | &#10003; | n/a | n/a | n/a | n/a | n/a | - |
+| Omron HBF-227T | [OmronWlcHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/OmronWlcHandler.kt) | BLE GATT | &#10003; | &#10003; | n/a | n/a | n/a | n/a | n/a | - |
+| Omron HBF-228T | [OmronWlcHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/OmronWlcHandler.kt) | BLE GATT | &#10003; | &#10003; | n/a | n/a | n/a | n/a | n/a | - |
+| Omron HBF-230T | [OmronWlcHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/OmronWlcHandler.kt) | BLE GATT | &#10003; | &#10003; | n/a | n/a | n/a | n/a | n/a | - |
+| Omron HBF-702T | [OmronWlcHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/OmronWlcHandler.kt) | BLE GATT | &#10003; | &#10003; | n/a | n/a | n/a | n/a | n/a | - |
+| Omron KRD-703T | [OmronWlcHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/OmronWlcHandler.kt) | BLE GATT | &#10003; | &#10003; | n/a | n/a | n/a | n/a | n/a | - |
+| Omron VIVA | [OmronWlcHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/OmronWlcHandler.kt) | BLE GATT | &#10003; | &#10003; | n/a | n/a | n/a | n/a | n/a | - |
+| QN Scale | [QNHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/QNHandler.kt) | BLE GATT | &#10003; | n/a | &#10003; | &#10003; | n/a | n/a | n/a | - |
+| QN Scale (Broadcast) | [QNHandlerBroadcast](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/QNHandlerBroadcast.kt) | BLE Broadcast | n/a | n/a | &#10003; | n/a | n/a | n/a | n/a | - |
+| Realme Smart Scale | [RealmeSmartScaleHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/RealmeSmartScaleHandler.kt) | BLE GATT | &#10003; | &#10003; | &#10003; | n/a | n/a | n/a | n/a | - |
+| Relaxmedic | [RelaxmedicHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/RelaxmedicHandler.kt) | BLE GATT | &#10003; | n/a | &#10003; | n/a | &#10003; | n/a | n/a | - |
+| RENPHO ES-26BB-B | [RenphoES26BBHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/RenphoES26BBHandler.kt) | BLE GATT | o | &#10003; | &#10003; | n/a | n/a | n/a | o | - |
+| RENPHO ES-WBE28 | [RenphoHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/RenphoHandler.kt) | BLE GATT | o | n/a | n/a | &#10003; | &#10003; | n/a | n/a | - |
+| Robi S9 | [RobiS9Handler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/RobiS9Handler.kt) | BLE GATT | n/a | n/a | &#10003; | n/a | n/a | n/a | n/a | - |
+| Runstar R5 | [RunstarR5Handler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/RunstarR5Handler.kt) | BLE GATT | o | n/a | &#10003; | &#10003; | &#10003; | &#10003; | n/a | - |
+| Runstar R6 | [RunstarR6Handler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/RunstarR6Handler.kt) | BLE GATT | o | &#10003; | &#10003; | n/a | n/a | n/a | n/a | - |
+| RyFit (云悦) Smart Scale | [RyFitHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/RyFitHandler.kt) | BLE GATT | &#10003; | n/a | &#10003; | &#10003; | n/a | n/a | n/a | - |
+| Sanitas SBF70 / SilverCrest SBF75 / Crane | [BeurerSanitasHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/BeurerSanitasHandler.kt) | BLE GATT | &#10003; | &#10003; | &#10003; | &#10003; | &#10003; | &#10003; | &#10003; | The assigned user name on the scale and in openScale have to be the same, see [FAQ](Frequently-Asked-Questions-(FAQ)#how-do-i-get-the-body-metrics-water-muscle-fat-percentage-on-my-sbf70-scale) |
+| Sanitas SBF72 | [SanitasSbf72Handler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/SanitasSbf72Handler.kt) | BLE GATT | &#10003; | n/a | n/a | &#10003; | &#10003; | n/a | &#10003; | - |
+| Sanitas SBF73 | [SanitasSbf72Handler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/SanitasSbf72Handler.kt) | BLE GATT | &#10003; | n/a | n/a | &#10003; | &#10003; | n/a | &#10003; | - |
+| Scale Up | [ScaleupHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/ScaleupHandler.kt) | BLE Broadcast | n/a | n/a | &#10003; | n/a | n/a | n/a | n/a | - |
+| Senssun Fat | [SenssunHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/SenssunHandler.kt) | BLE GATT | &#10003; | n/a | n/a | &#10003; | &#10003; | n/a | n/a | - |
+| Sinocare | [SinocareHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/SinocareHandler.kt) | BLE Broadcast | n/a | n/a | n/a | n/a | n/a | n/a | n/a | - |
+| Soehnle Scale | [SoehnleHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/SoehnleHandler.kt) | BLE GATT | &#10003; | &#10003; | n/a | &#10003; | &#10003; | n/a | &#10003; | - |
+| SWAN / Icomon (MGB) | [MGBHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/MGBHandler.kt) | BLE GATT | &#10003; | n/a | &#10003; | &#10003; | &#10003; | &#10003; | n/a | - |
+| Taylor 5331891 BIA Scale | [TaylorBIAHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/TaylorBIAHandler.kt) | BLE GATT | o | n/a | &#10003; | o | o | o | n/a | - |
+| Trisa Body Analyze 4.0 | [TrisaBodyAnalyzeHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/TrisaBodyAnalyzeHandler.kt) | BLE GATT | &#10003; | n/a | n/a | &#10003; | n/a | n/a | n/a | See [Trisa Body Analyze](Trisa-Body-Analyze) for the protocol |
+| Vitafit VT701 | [VitafitVT701Handler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/VitafitVT701Handler.kt) | BLE GATT | &#10003; | n/a | &#10003; | n/a | n/a | n/a | n/a | - |
+| Weight Gurus Smart Scale 0376 | [WeightGurusA3Handler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/WeightGurusA3Handler.kt) | BLE GATT | &#10003; | &#10003; | n/a | &#10003; | &#10003; | n/a | o | - |
+| Xiaomi Body Composition Scale S400 | [MiScaleS400Handler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/MiScaleS400Handler.kt) | BLE Broadcast | &#10003; | n/a | &#10003; | n/a | n/a | n/a | n/a | See [#1297](https://github.com/oliexdev/openScale/pull/1297) for more details |
+| Xiaomi Body Composition Scale S800 | [XiaomiS800Handler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/XiaomiS800Handler.kt) | BLE Broadcast | n/a | n/a | &#10003; | n/a | n/a | n/a | n/a | - |
+| Xiaomi Mi Scale v1 | [MiScaleHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/MiScaleHandler.kt) | BLE GATT | n/a | &#10003; | &#10003; | &#10003; | n/a | n/a | n/a | No data on the scale is ever deleted |
+| Xiaomi Mi Scale v2 | [MiScaleHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/MiScaleHandler.kt) | BLE GATT | &#10003; | &#10003; | &#10003; | &#10003; | n/a | &#10003; | n/a | - |
+| Yunmai Mini | [YunmaiHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/YunmaiHandler.kt) | BLE GATT | &#10003; | o | n/a | o | o | o | n/a | - |
+| Yunmai SE | [YunmaiHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/YunmaiHandler.kt) | BLE GATT | &#10003; | o | n/a | o | o | o | n/a | - |
+| Yunmai X | [YunmaiXHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/YunmaiXHandler.kt) | BLE Broadcast | &#10003; | n/a | o | n/a | n/a | n/a | n/a | - |
 
 &#10003; : supported in openScale <br>
 o : supported by the scale but still needs to be reverse engineered<br>
