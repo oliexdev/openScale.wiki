@@ -41,7 +41,6 @@
 | Beurer BF950 | [StandardBeurerSanitasHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/StandardBeurerSanitasHandler.kt) | BLE GATT | &#10003; | n/a | &#10003; | &#10003; | &#10003; | n/a | &#10003; | - |
 | Cult Smart Scale Pro | [CultSmartScaleProHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/CultSmartScaleProHandler.kt) | BLE GATT | &#10003; | n/a | &#10003; | n/a | n/a | n/a | o | - |
 | Custom openScale | [CustomOpenScaleHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/CustomOpenScaleHandler.kt) | BLE GATT | &#10003; | &#10003; | &#10003; | &#10003; | n/a | n/a | n/a | See [here](Custom-Bluetooth-Scale) for a tutorial |
-| Debug | [DebugGattHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/DebugGattHandler.kt) | BLE GATT | n/a | n/a | n/a | n/a | n/a | n/a | n/a | Not a scale: assign it to a device to record its GATT services for reverse engineering |
 | Digoo DG-SO38H (Mengii) | [DigooDGSO38HHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/DigooDGSO38HHandler.kt) | BLE GATT | &#10003; | n/a | &#10003; | n/a | &#10003; | &#10003; | n/a | Initialisation process needs to be reverse engineered. Currently you have to use the vendor's app once to initialise the scale. |
 | Dr. Trust SSW532 | [DrTrustSSW532Handler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/DrTrustSSW532Handler.kt) | BLE GATT | &#10003; | n/a | &#10003; | n/a | &#10003; | n/a | n/a | - |
 | EEBBL Body Fat Scale (P1) - 8-electrode | [EEBBLHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/EEBBLHandler.kt) | BLE GATT | &#10003; | n/a | &#10003; | &#10003; | &#10003; | &#10003; | n/a | - |
@@ -115,7 +114,7 @@
 o : supported by the scale but still needs to be reverse engineered<br>
 n/a : not available on the scale
 
-_86 scales, generated from 60 registered handlers._
+_85 scales, generated from 59 registered handlers._
 
 ## Detailed information
 
