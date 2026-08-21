@@ -24,10 +24,10 @@
 
 | Scale | Handler | Connection | Body metrics | History data | Live weight | Time sync | User sync | Unit config | Battery | Remarks |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1BODY CONNECT | [BodyConnectHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/BodyConnectHandler.kt) | BLE GATT | &#10003; | &#10003; | n/a | &#10003; | o | n/a | n/a | - |
+| 1BODY CONNECT | [BodyConnectHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/BodyConnectHandler.kt) | BLE GATT | &#10003; | &#10003; | n/a | &#10003; | &#10003; | n/a | n/a | - |
 | 1byone (classic) | [OneByoneHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/OneByoneHandler.kt) | BLE GATT | &#10003; | &#10003; | &#10003; | &#10003; | n/a | &#10003; | n/a | - |
 | 1byone (new) | [OneByoneNewHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/OneByoneNewHandler.kt) | BLE GATT | &#10003; | &#10003; | &#10003; | n/a | n/a | &#10003; | n/a | - |
-| 1X-LINE | [BodyConnectHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/BodyConnectHandler.kt) | BLE GATT | &#10003; | &#10003; | n/a | &#10003; | o | n/a | n/a | - |
+| 1X-LINE | [BodyConnectHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/BodyConnectHandler.kt) | BLE GATT | &#10003; | &#10003; | n/a | &#10003; | &#10003; | n/a | n/a | - |
 | AAA-series Broadcast Scale (AAA002) | [AAAxHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/AAAxHandler.kt) | BLE Broadcast | n/a | n/a | &#10003; | n/a | n/a | n/a | n/a | - |
 | Active Era BF-06 | [ActiveEraBF06Handler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/ActiveEraBF06Handler.kt) | BLE GATT | &#10003; | &#10003; | &#10003; | &#10003; | n/a | n/a | n/a | - |
 | Belter / Ebelter Body Fat-B2 (EF-916B4) | [EbelterBodyFatB2Handler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/EbelterBodyFatB2Handler.kt) | BLE GATT | &#10003; | n/a | &#10003; | n/a | n/a | n/a | n/a | - |
