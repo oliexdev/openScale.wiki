@@ -81,6 +81,8 @@
 | Omron HBF-702T | [OmronWlcHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/OmronWlcHandler.kt) | BLE GATT | &#10003; | &#10003; | n/a | n/a | n/a | n/a | n/a | - |
 | Omron KRD-703T | [OmronWlcHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/OmronWlcHandler.kt) | BLE GATT | &#10003; | &#10003; | n/a | n/a | n/a | n/a | n/a | - |
 | Omron VIVA | [OmronWlcHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/OmronWlcHandler.kt) | BLE GATT | &#10003; | &#10003; | n/a | n/a | n/a | n/a | n/a | - |
+| Picooc Latin-S | [PicoocHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/PicoocHandler.kt) | BLE GATT | &#10003; | o | &#10003; | &#10003; | &#10003; | &#10003; | o | - |
+| PICOOC-CQ | [PicoocHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/PicoocHandler.kt) | BLE GATT | &#10003; | o | &#10003; | &#10003; | &#10003; | &#10003; | o | - |
 | ProfiCare PC-PW 3008 BT | [HoffenBbs8107Handler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/HoffenBbs8107Handler.kt) | BLE GATT | &#10003; | n/a | n/a | n/a | &#10003; | &#10003; | n/a | Same Chipsea "WeChat scale" firmware as the Hoffen BBS-8107, so it is driven by the same handler |
 | QN Scale | [QNHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/QNHandler.kt) | BLE GATT | &#10003; | n/a | &#10003; | &#10003; | n/a | n/a | n/a | - |
 | QN Scale (Broadcast) | [QNHandlerBroadcast](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/QNHandlerBroadcast.kt) | BLE Broadcast | n/a | n/a | &#10003; | n/a | n/a | n/a | n/a | - |
@@ -116,7 +118,7 @@
 o : supported by the scale but still needs to be reverse engineered<br>
 n/a : not available on the scale
 
-_87 scales, generated from 60 registered handlers._
+_89 scales, generated from 61 registered handlers._
 
 ## Detailed information
 
