@@ -57,6 +57,7 @@
 | Excelvan CF36xBLE | [ExcelvanCF36xHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/ExcelvanCF36xHandler.kt) | BLE GATT | &#10003; | n/a | &#10003; | n/a | &#10003; | &#10003; | n/a | - |
 | Exingtech Y1 (VScale) | [ExingtechY1Handler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/ExingtechY1Handler.kt) | BLE GATT | &#10003; | n/a | n/a | n/a | &#10003; | n/a | n/a | - |
 | FitTrack Dara 2.0 | [FitTrackDaraHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/FitTrackDaraHandler.kt) | BLE GATT | &#10003; | n/a | &#10003; | o | o | o | n/a | - |
+| Healthkeep Smart Scale | [HealthKeep280Handler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/HealthKeep280Handler.kt) | BLE GATT | &#10003; | n/a | &#10003; | n/a | n/a | n/a | n/a | - |
 | Hesley (YunChen) | [HesleyHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/HesleyHandler.kt) | BLE GATT | &#10003; | n/a | n/a | n/a | n/a | n/a | n/a | - |
 | Hoffen BBS-8107 | [HoffenBbs8107Handler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/HoffenBbs8107Handler.kt) | BLE GATT | &#10003; | n/a | n/a | n/a | &#10003; | &#10003; | n/a | - |
 | Honor Smart Scale (CH100S) | [HuaweiCH100SHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/HuaweiCH100SHandler.kt) | BLE GATT | &#10003; | &#10003; | n/a | &#10003; | &#10003; | n/a | n/a | - |
@@ -65,6 +66,7 @@
 | HUAWEI Scale 2 Pro | [HuaweiHagridWspHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/HuaweiHagridWspHandler.kt) | BLE GATT | &#10003; | &#10003; | &#10003; | &#10003; | o | o | n/a | The scale only answers after a Huawei Hagrid handshake, so CAK, C1 and C2 (32 hex characters each) have to be entered in the device settings first |
 | HUAWEI Scale 3 | [HuaweiHagridWspHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/HuaweiHagridWspHandler.kt) | BLE GATT | &#10003; | &#10003; | &#10003; | &#10003; | o | o | n/a | The scale only answers after a Huawei Hagrid handshake, so CAK, C1 and C2 (32 hex characters each) have to be entered in the device settings first |
 | HUAWEI Scale 3 Pro | [HuaweiHagridWspHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/HuaweiHagridWspHandler.kt) | BLE GATT | &#10003; | &#10003; | &#10003; | &#10003; | o | o | n/a | The scale only answers after a Huawei Hagrid handshake, so CAK, C1 and C2 (32 hex characters each) have to be entered in the device settings first |
+| Hume Health Dara 2.0 | [HumeDara2Handler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/HumeDara2Handler.kt) | BLE GATT | &#10003; | n/a | &#10003; | n/a | &#10003; | &#10003; | n/a | - |
 | iHealth HS3 | [IHealthHS3Handler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/IHealthHS3Handler.kt) | Classic SPP | n/a | n/a | &#10003; | n/a | n/a | n/a | n/a | - |
 | Inlife | [InlifeHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/InlifeHandler.kt) | BLE GATT | &#10003; | n/a | &#10003; | n/a | &#10003; | n/a | n/a | - |
 | Keep S3 | [KeepS3Handler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/KeepS3Handler.kt) | BLE GATT | &#10003; | n/a | &#10003; | &#10003; | &#10003; | &#10003; | o | - |
@@ -118,7 +120,7 @@
 o : supported by the scale but still needs to be reverse engineered<br>
 n/a : not available on the scale
 
-_89 scales, generated from 61 registered handlers._
+_91 scales, generated from 63 registered handlers._
 
 ## Detailed information
 
