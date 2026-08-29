@@ -31,6 +31,7 @@
 | AAA-series Broadcast Scale (AAA002) | [AAAxHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/AAAxHandler.kt) | BLE Broadcast | n/a | n/a | &#10003; | n/a | n/a | n/a | n/a | - |
 | Active Era BF-06 | [ActiveEraBF06Handler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/ActiveEraBF06Handler.kt) | BLE GATT | &#10003; | &#10003; | &#10003; | &#10003; | n/a | n/a | n/a | - |
 | Belter / Ebelter Body Fat-B2 (EF-916B4) | [EbelterBodyFatB2Handler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/EbelterBodyFatB2Handler.kt) | BLE GATT | &#10003; | n/a | &#10003; | n/a | n/a | n/a | n/a | - |
+| Beurer BF1000 | [StandardBeurerSanitasHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/StandardBeurerSanitasHandler.kt) | BLE GATT | &#10003; | n/a | &#10003; | &#10003; | &#10003; | n/a | &#10003; | - |
 | Beurer BF105/720 | [StandardBeurerSanitasHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/StandardBeurerSanitasHandler.kt) | BLE GATT | &#10003; | n/a | &#10003; | &#10003; | &#10003; | n/a | &#10003; | - |
 | Beurer BF450 | [BeurerBF450Handler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/BeurerBF450Handler.kt) | BLE GATT | &#10003; | &#10003; | &#10003; | o | o | o | o | - |
 | Beurer BF500 | [StandardBeurerSanitasHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/StandardBeurerSanitasHandler.kt) | BLE GATT | &#10003; | n/a | &#10003; | &#10003; | &#10003; | n/a | &#10003; | - |
@@ -114,7 +115,7 @@
 o : supported by the scale but still needs to be reverse engineered<br>
 n/a : not available on the scale
 
-_85 scales, generated from 59 registered handlers._
+_86 scales, generated from 59 registered handlers._
 
 ## Detailed information
 
