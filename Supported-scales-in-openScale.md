@@ -31,6 +31,7 @@
 | AAA-series Broadcast Scale (AAA002) | [AAAxHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/AAAxHandler.kt) | BLE Broadcast | n/a | n/a | &#10003; | n/a | n/a | n/a | n/a | - |
 | Active Era BF-06 | [ActiveEraBF06Handler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/ActiveEraBF06Handler.kt) | BLE GATT | &#10003; | &#10003; | &#10003; | &#10003; | n/a | n/a | n/a | - |
 | AFU-BH-TZ-B1 | [AfuB1Handler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/AfuB1Handler.kt) | BLE GATT | &#10003; | &#10003; | &#10003; | &#10003; | &#10003; | n/a | n/a | - |
+| AiLink Body Fat Scale | [AiLinkBroadcastHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/AiLinkBroadcastHandler.kt) | BLE Broadcast | &#10003; | n/a | &#10003; | n/a | n/a | n/a | n/a | Non-connectable: the whole measurement is TEA-encrypted inside the advertisement, so no pairing is needed and the vendor "AiLink" app can be removed. Covers the AiLink/eLink broadcast family (advertises service 0xF0A0, often named "EL1") |
 | Belter / Ebelter Body Fat-B2 (EF-916B4) | [EbelterBodyFatB2Handler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/EbelterBodyFatB2Handler.kt) | BLE GATT | &#10003; | n/a | &#10003; | n/a | n/a | n/a | n/a | - |
 | Beurer BF1000 | [StandardBeurerSanitasHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/StandardBeurerSanitasHandler.kt) | BLE GATT | &#10003; | n/a | &#10003; | &#10003; | &#10003; | n/a | &#10003; | - |
 | Beurer BF105/720 | [StandardBeurerSanitasHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/StandardBeurerSanitasHandler.kt) | BLE GATT | &#10003; | n/a | &#10003; | &#10003; | &#10003; | n/a | &#10003; | - |
@@ -120,7 +121,7 @@
 o : supported by the scale but still needs to be reverse engineered<br>
 n/a : not available on the scale
 
-_91 scales, generated from 63 registered handlers._
+_92 scales, generated from 64 registered handlers._
 
 ## Detailed information
 
