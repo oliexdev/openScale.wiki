@@ -57,7 +57,7 @@ Please read these before you start writing code. They are what keeps ~40 drivers
 * **One library file per handler, not a package.** Put protocol parsing, decryption and body-composition math in a single `app/src/main/java/com/health/openscale/core/bluetooth/libs/MyScaleLib.kt` — not split across several files or a sub-package. Keep it free of Android dependencies so it can be unit-tested on the JVM, and leave the handler as the thin layer that moves bytes.
 * **Do not change the shared Bluetooth infrastructure.** `ScaleDeviceHandler`, the adapters (`GattScaleAdapter`, `BroadcastScaleAdapter`, `SppScaleAdapter`), `ScaleCommunicator` and everything else under `core/bluetooth/` outside `scales/` and `libs/` is shared by every scale in the app — a change there can break devices nobody in the PR owns. If your scale genuinely needs something the base class cannot do, **open an issue first** and describe what the protocol requires and why the existing helpers are not enough. A pull request that quietly modifies the base class will be asked to split that part out.
 * **Only decode what you have actually seen.** Decode a field only if a capture proves what it means. Fields you guessed at are written into people's measurement history, and plausibility checks do not save you — an unknown byte pair will pass a range check often enough to look right.
-* **Do not compute what openScale already derives.** BMI, BMR, lean body mass and similar values come from the app's own derived-value system. Publish what the scale really sends — weight, fat, impedance, heart rate — and leave the rest at zero.
+* **Do not compute what openScale already derives.** BMI, BMR, lean body mass and similar values come from the app's own derived-value system. Publish what the scale really sends — weight, fat, impedance, heart rate — and simply leave the rest unset. Absence means "not measured"; there is no zero sentinel.
 * **Secrets stay with the user.** If the scale needs a vendor key, offer an input for it via `DeviceConfigurationUi()` and store it in the per-driver settings. Do not add key-extraction tooling and never commit keys, MAC addresses or personal captures.
 
 The usual project conventions apply on top of that: the GPLv3 header on every new file, logging through the handler's `logD`/`logI`/`logW` helpers (not `android.util.Log`), and user-facing text in `res/values/strings.xml`.
@@ -71,6 +71,9 @@ package com.health.openscale.core.bluetooth.scales
 
 import com.health.openscale.core.bluetooth.data.ScaleMeasurement
 import com.health.openscale.core.bluetooth.data.ScaleUser
+import com.health.openscale.core.data.Kg
+import com.health.openscale.core.data.MeasurementType
+import com.health.openscale.core.data.Percent
 import com.health.openscale.core.service.ScannedDeviceInfo
 import java.util.Date
 import java.util.UUID
@@ -160,13 +163,14 @@ override fun onNotification(characteristic: UUID, data: ByteArray, user: ScaleUs
         // Assumption: Weight is a 16-bit little-endian value at byte 2, scaled by 100.
         // Consult the openScale source (e.g., RenphoES26BBHandler) for parsing examples.
         val weightRaw = (data[3].toInt() and 0xFF shl 8) or (data[2].toInt() and 0xFF)
-        val weight = weightRaw / 100.0f
+        val weightKg = weightRaw / 100.0f
 
-        // Create a ScaleMeasurement object. The weight must always be in kg.
-        // If the scale sends a timestamp of its own, decode it and use it here;
-        // otherwise fall back to the current time.
+        // Values are set under a MeasurementType key, and the unit is part of the
+        // value's type: WEIGHT takes Kg, BODY_FAT takes Percent — a bare number or
+        // the wrong unit does not compile. If the scale sends a timestamp of its
+        // own, decode it and use it for dateTime; otherwise fall back to now.
         val measurement = ScaleMeasurement()
-        measurement.weight = weight
+        measurement[MeasurementType.WEIGHT] = Kg(weightKg)
         measurement.dateTime = Date()
 
         // The scale might send multiple "live" weight updates.
@@ -184,6 +188,40 @@ override fun onNotification(characteristic: UUID, data: ByteArray, user: ScaleUs
     }
 }
 ```
+
+### Measurement values and units
+
+Every quantity is written under a `MeasurementType` key, and each key's constant documents its delivery unit — hover it in the IDE. The value classes carry the common conversions, so the right way is also the discoverable way:
+
+```kotlin
+m[MeasurementType.WEIGHT] = Kg(raw / 100f)              // masses in kg
+m[MeasurementType.WEIGHT] = Kg.from(native, user.scaleUnit) // scale reports lb/st natively
+m[MeasurementType.BODY_FAT] = Percent(fatPct)           // composition in % of body weight
+m[MeasurementType.IMPEDANCE] = Ohm(impedance)           // raw impedance, if the scale reports it
+m[MeasurementType.HEART_RATE] = Bpm(bpm)
+```
+
+Set only what the scale really measured — a value that is not in the measurement simply counts as "not reported". Non-finite or non-positive numbers are dropped automatically, so you do not need `if (x > 0f)` guards around your writes.
+
+### Contributing your own measurement types
+
+If your scale reports a quantity openScale has no predefined type for (say, a segmental body-fat percentage), your handler can declare its own key in its companion object:
+
+```kotlin
+companion object {
+    private val FAT_LEFT_ARM = MeasurementType.devicePercent(
+        "segmental.fat.left_arm", R.string.measurement_type_segmental_fat_left_arm,
+        icon = MeasurementTypeIcon.IC_BICEPS,
+        color = 0xFFE57373.toInt(),
+    )
+}
+// ...
+m[FAT_LEFT_ARM] = Percent(decoded.leftArm)
+```
+
+Icon and color only seed the type on first use — the user may restyle it afterwards. Pick an icon from the `MeasurementTypeIcon` enum and an ARGB color that fits the quantity; a good scheme lets the icon say *where* and the color say *what* (the BF1000 driver uses one body-part icon per segment, with red shades for fat and green shades for muscle). Without the parameters the type starts with a neutral default icon and color.
+
+The matching measurement type is created in the app on first use; the user can rename and restyle it afterwards. Use `devicePercent` / `deviceKg` for unit-bearing values, `deviceFloat` for dimensionless scores, `deviceInt` / `deviceText` for counts and text. Prefer a semantic path a second scale reporting the same quantity could reuse (`"segmental.fat.left_arm"`) over a vendor-bound one, so the user's history survives switching scales — and check the existing handlers first: if another driver already declares the same quantity, reuse its path.
 
 ## 5. Register the Handler
 
