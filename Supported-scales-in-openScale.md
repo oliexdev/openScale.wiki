@@ -28,6 +28,7 @@
 | 1byone (classic) | [OneByoneHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/OneByoneHandler.kt) | BLE GATT | &#10003; | &#10003; | &#10003; | &#10003; | n/a | &#10003; | n/a | - |
 | 1byone (new) | [OneByoneNewHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/OneByoneNewHandler.kt) | BLE GATT | &#10003; | &#10003; | &#10003; | n/a | n/a | &#10003; | n/a | - |
 | 1X-LINE | [BodyConnectHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/BodyConnectHandler.kt) | BLE GATT | &#10003; | &#10003; | n/a | &#10003; | &#10003; | n/a | n/a | - |
+| A&D UC-352BLE | [AndUC352BLEHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/AndUC352BLEHandler.kt) | BLE GATT | n/a | n/a | n/a | &#10003; | &#10003; | n/a | &#10003; | - |
 | AAA-series Broadcast Scale (AAA002) | [AAAxHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/AAAxHandler.kt) | BLE Broadcast | n/a | n/a | &#10003; | n/a | n/a | n/a | n/a | - |
 | Active Era BF-06 | [ActiveEraBF06Handler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/ActiveEraBF06Handler.kt) | BLE GATT | &#10003; | &#10003; | &#10003; | &#10003; | n/a | n/a | n/a | - |
 | AFU-BH-TZ-B1 | [AfuB1Handler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/AfuB1Handler.kt) | BLE GATT | &#10003; | &#10003; | &#10003; | &#10003; | &#10003; | n/a | n/a | - |
@@ -121,7 +122,7 @@
 o : supported by the scale but still needs to be reverse engineered<br>
 n/a : not available on the scale
 
-_92 scales, generated from 64 registered handlers._
+_93 scales, generated from 65 registered handlers._
 
 ## Detailed information
 
