@@ -94,7 +94,9 @@
 | QN Scale (Broadcast) | [QNHandlerBroadcast](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/QNHandlerBroadcast.kt) | BLE Broadcast | n/a | n/a | &#10003; | n/a | n/a | n/a | n/a | No pairing needed. Tested with the FITINDEX FT-26R-W, which reports weight only (no body composition — these units have no electrodes). Stay on the scale until the display stops changing, around six seconds; it only reports a reading once it settles, so stepping off earlier records nothing. |
 | Realme Smart Scale | [RealmeSmartScaleHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/RealmeSmartScaleHandler.kt) | BLE GATT | &#10003; | &#10003; | &#10003; | n/a | n/a | n/a | n/a | - |
 | Relaxmedic | [RelaxmedicHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/RelaxmedicHandler.kt) | BLE GATT | &#10003; | n/a | &#10003; | n/a | &#10003; | n/a | n/a | - |
-| RENPHO ES-26BB-B | [RenphoES26BBHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/RenphoES26BBHandler.kt) | BLE GATT | o | &#10003; | &#10003; | n/a | n/a | n/a | o | - |
+| RENPHO Elis Solar (R-A012) | [RenphoES26BBHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/RenphoES26BBHandler.kt) | BLE GATT | &#10003; | &#10003; | &#10003; | n/a | n/a | n/a | n/a | - |
+| RENPHO Elis Solar (R-A020) | [RenphoES26BBHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/RenphoES26BBHandler.kt) | BLE GATT | &#10003; | &#10003; | &#10003; | n/a | n/a | n/a | n/a | - |
+| RENPHO ES-26BB-B | [RenphoES26BBHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/RenphoES26BBHandler.kt) | BLE GATT | &#10003; | &#10003; | &#10003; | n/a | n/a | n/a | n/a | - |
 | RENPHO ES-WBE28 | [RenphoHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/RenphoHandler.kt) | BLE GATT | o | n/a | n/a | &#10003; | &#10003; | n/a | n/a | - |
 | Robi S9 | [RobiS9Handler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/RobiS9Handler.kt) | BLE GATT | n/a | n/a | &#10003; | n/a | n/a | n/a | n/a | - |
 | Runstar R5 | [RunstarR5Handler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/RunstarR5Handler.kt) | BLE GATT | o | n/a | &#10003; | &#10003; | &#10003; | &#10003; | n/a | - |
@@ -124,7 +126,7 @@
 o : supported by the scale but still needs to be reverse engineered<br>
 n/a : not available on the scale
 
-_95 scales, generated from 66 registered handlers._
+_97 scales, generated from 66 registered handlers._
 
 ## Detailed information
 
