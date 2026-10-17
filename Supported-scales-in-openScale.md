@@ -29,7 +29,8 @@
 | 1byone (new) | [OneByoneNewHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/OneByoneNewHandler.kt) | BLE GATT | &#10003; | &#10003; | &#10003; | n/a | n/a | &#10003; | n/a | - |
 | 1X-LINE | [BodyConnectHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/BodyConnectHandler.kt) | BLE GATT | &#10003; | &#10003; | n/a | &#10003; | &#10003; | n/a | n/a | - |
 | A&D UC-352BLE | [AndUC352BLEHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/AndUC352BLEHandler.kt) | BLE GATT | n/a | n/a | n/a | &#10003; | &#10003; | n/a | &#10003; | - |
-| AAA-series Broadcast Scale (AAA002) | [AAAxHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/AAAxHandler.kt) | BLE Broadcast | n/a | n/a | &#10003; | n/a | n/a | n/a | n/a | - |
+| AAA-series Broadcast Scale (AAA002) | [AAAxHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/AAAxHandler.kt) | BLE Broadcast | n/a | n/a | &#10003; | n/a | n/a | n/a | n/a | No pairing needed: the Icomon/Fitdays "AAA" boards only broadcast. Weight only; the impedance frame is not decoded. Newer boards (e.g. "AAA07A", Posture FG220LB) are recognised by their advertisement, not just by name. |
+| AAA-series Broadcast Scale (AAA07A) | [AAAxHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/AAAxHandler.kt) | BLE Broadcast | n/a | n/a | &#10003; | n/a | n/a | n/a | n/a | No pairing needed: the Icomon/Fitdays "AAA" boards only broadcast. Weight only; the impedance frame is not decoded. Newer boards (e.g. "AAA07A", Posture FG220LB) are recognised by their advertisement, not just by name. |
 | Active Era BF-06 | [ActiveEraBF06Handler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/ActiveEraBF06Handler.kt) | BLE GATT | &#10003; | &#10003; | &#10003; | &#10003; | n/a | n/a | n/a | - |
 | AFU-BH-TZ-B1 | [AfuB1Handler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/AfuB1Handler.kt) | BLE GATT | &#10003; | &#10003; | &#10003; | &#10003; | &#10003; | n/a | n/a | - |
 | AiLink Body Fat Scale | [AiLinkBroadcastHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/AiLinkBroadcastHandler.kt) | BLE Broadcast | &#10003; | n/a | &#10003; | n/a | n/a | n/a | n/a | Non-connectable: the whole measurement is TEA-encrypted inside the advertisement, so no pairing is needed and the vendor "AiLink" app can be removed. Covers the AiLink/eLink broadcast family (advertises service 0xF0A0, often named "EL1") |
@@ -126,7 +127,7 @@
 o : supported by the scale but still needs to be reverse engineered<br>
 n/a : not available on the scale
 
-_97 scales, generated from 66 registered handlers._
+_98 scales, generated from 66 registered handlers._
 
 ## Detailed information
 
