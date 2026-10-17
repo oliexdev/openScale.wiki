@@ -64,6 +64,7 @@
 | Healthkeep Smart Scale | [HealthKeep280Handler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/HealthKeep280Handler.kt) | BLE GATT | &#10003; | n/a | &#10003; | n/a | n/a | n/a | n/a | - |
 | Hesley (YunChen) | [HesleyHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/HesleyHandler.kt) | BLE GATT | &#10003; | n/a | n/a | n/a | n/a | n/a | n/a | - |
 | Hoffen BBS-8107 | [HoffenBbs8107Handler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/HoffenBbs8107Handler.kt) | BLE GATT | &#10003; | n/a | n/a | n/a | &#10003; | &#10003; | n/a | - |
+| Hoffen HO-36 | [RunstarR6Handler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/RunstarR6Handler.kt) | BLE GATT | &#10003; | &#10003; | &#10003; | n/a | n/a | n/a | n/a | - |
 | Honor Smart Scale (CH100S) | [HuaweiCH100SHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/HuaweiCH100SHandler.kt) | BLE GATT | &#10003; | &#10003; | n/a | &#10003; | &#10003; | n/a | n/a | - |
 | Huawei AH100 | [HuaweiAhCh100Handler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/HuaweiAhCh100Handler.kt) | BLE GATT | &#10003; | o | n/a | &#10003; | &#10003; | n/a | n/a | - |
 | Huawei CH100 | [HuaweiAhCh100Handler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/HuaweiAhCh100Handler.kt) | BLE GATT | &#10003; | o | n/a | &#10003; | &#10003; | n/a | n/a | - |
@@ -127,7 +128,7 @@
 o : supported by the scale but still needs to be reverse engineered<br>
 n/a : not available on the scale
 
-_98 scales, generated from 66 registered handlers._
+_99 scales, generated from 66 registered handlers._
 
 ## Detailed information
 
