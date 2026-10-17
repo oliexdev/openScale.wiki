@@ -40,6 +40,8 @@ initial script by feclare see https://github.com/oliexdev/openScale/issues/28
 
 modified script by abatula see https://github.com/oliexdev/openScale/issues/1050
 
+modified script by pfrenssen see https://github.com/oliexdev/openScale/issues/1542
+
 ```python
 #!/usr/bin/env python
 """
@@ -73,6 +75,7 @@ with open(sys.argv[1], 'r') as inputfile:
 
 with open('openScale_data_Libra.csv', 'w') as outputfile:
     writer = csv.writer(outputfile, delimiter=",")
+    writer.writerow(["dateTime", "weight", "comment"])
     for w in lines:
         if len(w) == 0 or w[0].startswith("#"):
             continue
@@ -82,7 +85,7 @@ with open('openScale_data_Libra.csv', 'w') as outputfile:
         comment = w[5]
         d = parse(time)
         
-        writer.writerow([d.strftime('%d.%m.%Y %H:%M'), weight, 0.0, 0.0, 0.0, 0.0, 0.0, comment])
+        writer.writerow([d.strftime('%Y-%m-%d %H:%M'), weight, comment])
 ```
 
 ## openScale CSV file --> Garmin format
