@@ -93,6 +93,7 @@
 | PICOOC Mini Lite | [PicoocBroadcastHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/PicoocBroadcastHandler.kt) | BLE Broadcast | &#10003; | n/a | &#10003; | n/a | n/a | n/a | n/a | Tested with the PICOOC-L broadcast protocol. Weight and impedance are recorded, and the adult Caucasian/White body-composition path is a clean-room port of the PICOOC 4.3.0 ARM64 implementation. |
 | PICOOC-CQ | [PicoocHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/PicoocHandler.kt) | BLE GATT | &#10003; | o | &#10003; | &#10003; | &#10003; | &#10003; | o | - |
 | ProfiCare PC-PW 3008 BT | [HoffenBbs8107Handler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/HoffenBbs8107Handler.kt) | BLE GATT | &#10003; | n/a | n/a | n/a | &#10003; | &#10003; | n/a | Same Chipsea "WeChat scale" firmware as the Hoffen BBS-8107, so it is driven by the same handler |
+| Qardio QardioBase / QardioBase 2 | [QardioBaseHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/QardioBaseHandler.kt) | BLE GATT | &#10003; | n/a | n/a | &#10003; | &#10003; | &#10003; | &#10003; | Works without the defunct Qardio cloud. openScale stores each app user as a profile on the scale (several phones can share one scale; names are shown lowercase, max 6 characters). Body composition (fat, water, skeletal muscle, bone) is the scale's own and needs a recognised profile; lean body mass and BMI come from openScale. The QardioBase 2 identifies who is on it and learns from the first 1-3 weigh-ins; weigh-ins it assigns to someone else or to guest are not saved (guest saving can be enabled). The scale cannot delete a single user; use the reset in the device settings. Wi-Fi upload, goal and display modes are not used. QardioBase X is a different device and is not supported. |
 | QN Scale | [QNHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/QNHandler.kt) | BLE GATT | &#10003; | n/a | &#10003; | &#10003; | n/a | n/a | n/a | - |
 | QN Scale (Broadcast) | [QNHandlerBroadcast](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/QNHandlerBroadcast.kt) | BLE Broadcast | n/a | n/a | &#10003; | n/a | n/a | n/a | n/a | No pairing needed. Tested with the FITINDEX FT-26R-W, which reports weight only (no body composition — these units have no electrodes). Stay on the scale until the display stops changing, around six seconds; it only reports a reading once it settles, so stepping off earlier records nothing. |
 | Realme Smart Scale | [RealmeSmartScaleHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/RealmeSmartScaleHandler.kt) | BLE GATT | &#10003; | &#10003; | &#10003; | n/a | n/a | n/a | n/a | - |
@@ -130,7 +131,7 @@
 o : supported by the scale but still needs to be reverse engineered<br>
 n/a : not available on the scale
 
-_101 scales, generated from 66 registered handlers._
+_102 scales, generated from 67 registered handlers._
 
 ## Detailed information
 
@@ -338,7 +339,8 @@ _Please select a scale for further information_
 <sub>Beurer BF500</sub>
 </th>
 <th>
--
+<img src='../raw/master/docs/scales/qardio_qardiobase2.jpg' width='300px' alt='image missing' /> <br>
+<sub>Qardio QardioBase 2</sub>
 </th>
 </tr>
 
