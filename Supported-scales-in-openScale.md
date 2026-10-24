@@ -74,6 +74,8 @@
 | HUAWEI Scale 3 | [HuaweiHagridWspHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/HuaweiHagridWspHandler.kt) | BLE GATT | &#10003; | &#10003; | &#10003; | &#10003; | o | o | n/a | The scale only answers after a Huawei Hagrid handshake, so CAK, C1 and C2 (32 hex characters each) have to be entered in the device settings first |
 | HUAWEI Scale 3 Pro | [HuaweiHagridWspHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/HuaweiHagridWspHandler.kt) | BLE GATT | &#10003; | &#10003; | &#10003; | &#10003; | o | o | n/a | The scale only answers after a Huawei Hagrid handshake, so CAK, C1 and C2 (32 hex characters each) have to be entered in the device settings first |
 | Hume Health Dara 2.0 | [HumeDara2Handler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/HumeDara2Handler.kt) | BLE GATT | &#10003; | n/a | &#10003; | n/a | &#10003; | &#10003; | n/a | - |
+| iHealth HS2S | [IHealthHs2sHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/IHealthHs2sHandler.kt) | BLE GATT | &#10003; | &#10003; | &#10003; | &#10003; | &#10003; | n/a | n/a | Untested on hardware, see [#853](https://github.com/oliexdev/openScale/issues/853) |
+| iHealth HS2S Pro | [IHealthHs2sHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/IHealthHs2sHandler.kt) | BLE GATT | &#10003; | &#10003; | &#10003; | &#10003; | &#10003; | n/a | n/a | Untested on hardware, see [#853](https://github.com/oliexdev/openScale/issues/853) |
 | iHealth HS3 | [IHealthHS3Handler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/IHealthHS3Handler.kt) | Classic SPP | n/a | n/a | &#10003; | n/a | n/a | n/a | n/a | - |
 | Inlife | [InlifeHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/InlifeHandler.kt) | BLE GATT | &#10003; | n/a | &#10003; | n/a | &#10003; | n/a | n/a | - |
 | Keep S3 | [KeepS3Handler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/KeepS3Handler.kt) | BLE GATT | &#10003; | n/a | &#10003; | &#10003; | &#10003; | &#10003; | o | - |
@@ -126,6 +128,7 @@
 | Trisa Body Analyze 4.0 | [TrisaBodyAnalyzeHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/TrisaBodyAnalyzeHandler.kt) | BLE GATT | &#10003; | n/a | n/a | &#10003; | n/a | n/a | n/a | See [Trisa Body Analyze](Trisa-Body-Analyze) for the protocol |
 | Vitafit VT701 | [VitafitVT701Handler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/VitafitVT701Handler.kt) | BLE GATT | &#10003; | n/a | &#10003; | n/a | n/a | n/a | n/a | - |
 | Weight Gurus Smart Scale 0376 | [WeightGurusA3Handler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/WeightGurusA3Handler.kt) | BLE GATT | &#10003; | &#10003; | n/a | &#10003; | &#10003; | n/a | o | - |
+| Wyze Scale (WHSCL1) | [IHealthHs2sHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/IHealthHs2sHandler.kt) | BLE GATT | &#10003; | &#10003; | &#10003; | &#10003; | &#10003; | n/a | n/a | Needs the scale's 32-character device key from the Wyze cloud. See [#853](https://github.com/oliexdev/openScale/issues/853) |
 | Xiaomi Body Composition Scale S400 | [MiScaleS400Handler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/MiScaleS400Handler.kt) | BLE Broadcast | &#10003; | n/a | &#10003; | n/a | n/a | n/a | n/a | See [#1297](https://github.com/oliexdev/openScale/pull/1297) for more details |
 | Xiaomi Body Composition Scale S800 | [XiaomiS800Handler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/XiaomiS800Handler.kt) | BLE Broadcast | o | n/a | n/a | n/a | n/a | n/a | n/a | - |
 | Xiaomi Mi Scale v1 | [MiScaleHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/MiScaleHandler.kt) | BLE GATT | n/a | &#10003; | &#10003; | &#10003; | n/a | n/a | n/a | No data on the scale is ever deleted |
@@ -139,7 +142,7 @@
 o : supported by the scale but still needs to be reverse engineered<br>
 n/a : not available on the scale
 
-_110 scales, generated from 69 registered handlers._
+_113 scales, generated from 70 registered handlers._
 
 ## Detailed information
 
