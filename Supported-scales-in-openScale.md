@@ -45,6 +45,7 @@
 | Beurer BF710 | [BeurerSanitasHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/BeurerSanitasHandler.kt) | BLE GATT | &#10003; | &#10003; | &#10003; | &#10003; | &#10003; | &#10003; | &#10003; | - |
 | Beurer BF915 | [SanitasSbf72Handler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/SanitasSbf72Handler.kt) | BLE GATT | &#10003; | n/a | n/a | &#10003; | &#10003; | n/a | &#10003; | - |
 | Beurer BF950 | [StandardBeurerSanitasHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/StandardBeurerSanitasHandler.kt) | BLE GATT | &#10003; | n/a | &#10003; | &#10003; | &#10003; | n/a | &#10003; | - |
+| Body Pod 2 | [BodyPod2Handler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/BodyPod2Handler.kt) | BLE GATT | o | n/a | &#10003; | n/a | &#10003; | n/a | n/a | - |
 | Cult Smart Scale Pro | [CultSmartScaleProHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/CultSmartScaleProHandler.kt) | BLE GATT | &#10003; | n/a | &#10003; | n/a | n/a | n/a | o | - |
 | Custom openScale | [CustomOpenScaleHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/CustomOpenScaleHandler.kt) | BLE GATT | &#10003; | &#10003; | &#10003; | &#10003; | n/a | n/a | n/a | See [here](Custom-Bluetooth-Scale) for a tutorial |
 | Digoo DG-SO38H (Mengii) | [DigooDGSO38HHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/DigooDGSO38HHandler.kt) | BLE GATT | &#10003; | n/a | &#10003; | n/a | &#10003; | &#10003; | n/a | Initialisation process needs to be reverse engineered. Currently you have to use the vendor's app once to initialise the scale. |
@@ -97,6 +98,11 @@
 | QN Scale | [QNHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/QNHandler.kt) | BLE GATT | &#10003; | n/a | &#10003; | &#10003; | n/a | n/a | n/a | - |
 | QN Scale (Broadcast) | [QNHandlerBroadcast](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/QNHandlerBroadcast.kt) | BLE Broadcast | n/a | n/a | &#10003; | n/a | n/a | n/a | n/a | No pairing needed. Tested with the FITINDEX FT-26R-W, which reports weight only (no body composition — these units have no electrodes). Stay on the scale until the display stops changing, around six seconds; it only reports a reading once it settles, so stepping off earlier records nothing. |
 | Realme Smart Scale | [RealmeSmartScaleHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/RealmeSmartScaleHandler.kt) | BLE GATT | &#10003; | &#10003; | &#10003; | n/a | n/a | n/a | n/a | - |
+| REDMOND RS-73S | [RedmondSkybalanceHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/RedmondSkybalanceHandler.kt) | BLE GATT | n/a | o | &#10003; | o | n/a | n/a | n/a | - |
+| REDMOND RS-744S | [RedmondSkybalanceHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/RedmondSkybalanceHandler.kt) | BLE GATT | n/a | o | &#10003; | o | n/a | n/a | n/a | - |
+| REDMOND RS-745S | [RedmondSkybalanceHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/RedmondSkybalanceHandler.kt) | BLE GATT | n/a | o | &#10003; | o | n/a | n/a | n/a | - |
+| REDMOND RS-762S | [RedmondSkybalanceHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/RedmondSkybalanceHandler.kt) | BLE GATT | n/a | o | &#10003; | o | n/a | n/a | n/a | - |
+| REDMOND RS-773S | [RedmondSkybalanceHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/RedmondSkybalanceHandler.kt) | BLE GATT | n/a | o | &#10003; | o | n/a | n/a | n/a | - |
 | Relaxmedic | [RelaxmedicHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/RelaxmedicHandler.kt) | BLE GATT | &#10003; | n/a | &#10003; | n/a | &#10003; | n/a | n/a | - |
 | RENPHO Elis Solar (R-A012) | [RenphoES26BBHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/RenphoES26BBHandler.kt) | BLE GATT | &#10003; | &#10003; | &#10003; | n/a | n/a | n/a | n/a | - |
 | RENPHO Elis Solar (R-A020) | [RenphoES26BBHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/RenphoES26BBHandler.kt) | BLE GATT | &#10003; | &#10003; | &#10003; | n/a | n/a | n/a | n/a | - |
@@ -131,7 +137,7 @@
 o : supported by the scale but still needs to be reverse engineered<br>
 n/a : not available on the scale
 
-_102 scales, generated from 67 registered handlers._
+_108 scales, generated from 69 registered handlers._
 
 ## Detailed information
 
