@@ -80,6 +80,7 @@
 | iHealth HS3 | [IHealthHS3Handler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/IHealthHS3Handler.kt) | Classic SPP | n/a | n/a | &#10003; | n/a | n/a | n/a | n/a | - |
 | Inlife | [InlifeHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/InlifeHandler.kt) | BLE GATT | &#10003; | n/a | &#10003; | n/a | &#10003; | n/a | n/a | - |
 | Keep S3 | [KeepS3Handler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/KeepS3Handler.kt) | BLE GATT | &#10003; | n/a | &#10003; | &#10003; | &#10003; | &#10003; | o | - |
+| Lescale F4P | [RunstarR6Handler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/RunstarR6Handler.kt) | BLE GATT | &#10003; | &#10003; | &#10003; | n/a | n/a | n/a | n/a | - |
 | Medisana BS430 | [MedisanaBs44xHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/MedisanaBs44xHandler.kt) | BLE GATT | &#10003; | n/a | &#10003; | &#10003; | n/a | n/a | n/a | - |
 | Medisana BS444/BS440 | [MedisanaBs44xHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/MedisanaBs44xHandler.kt) | BLE GATT | &#10003; | n/a | &#10003; | &#10003; | n/a | n/a | n/a | - |
 | OKOK V11 | [OkOkHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/OkOkHandler.kt) | BLE Broadcast | n/a | n/a | &#10003; | n/a | n/a | n/a | n/a | - |
@@ -145,7 +146,7 @@
 o : supported by the scale but still needs to be reverse engineered<br>
 n/a : not available on the scale
 
-_116 scales, generated from 71 registered handlers._
+_117 scales, generated from 71 registered handlers._
 
 ## Detailed information
 
