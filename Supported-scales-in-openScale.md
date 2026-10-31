@@ -110,6 +110,7 @@
 | REDMOND RS-745S | [RedmondSkybalanceHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/RedmondSkybalanceHandler.kt) | BLE GATT | n/a | o | &#10003; | o | n/a | n/a | n/a | - |
 | REDMOND RS-762S | [RedmondSkybalanceHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/RedmondSkybalanceHandler.kt) | BLE GATT | n/a | o | &#10003; | o | n/a | n/a | n/a | - |
 | REDMOND RS-773S | [RedmondSkybalanceHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/RedmondSkybalanceHandler.kt) | BLE GATT | n/a | o | &#10003; | o | n/a | n/a | n/a | - |
+| REDMOND RS-78S | [RedmondSkybalanceHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/RedmondSkybalanceHandler.kt) | BLE GATT | n/a | o | &#10003; | o | n/a | n/a | n/a | - |
 | Relaxmedic | [RelaxmedicHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/RelaxmedicHandler.kt) | BLE GATT | &#10003; | n/a | &#10003; | n/a | &#10003; | n/a | n/a | - |
 | RENPHO Elis Solar (R-A012) | [RenphoES26BBHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/RenphoES26BBHandler.kt) | BLE GATT | &#10003; | &#10003; | &#10003; | n/a | n/a | n/a | n/a | - |
 | RENPHO Elis Solar (R-A020) | [RenphoES26BBHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/RenphoES26BBHandler.kt) | BLE GATT | &#10003; | &#10003; | &#10003; | n/a | n/a | n/a | n/a | - |
@@ -147,7 +148,7 @@
 o : supported by the scale but still needs to be reverse engineered<br>
 n/a : not available on the scale
 
-_118 scales, generated from 71 registered handlers._
+_119 scales, generated from 71 registered handlers._
 
 ## Detailed information
 
