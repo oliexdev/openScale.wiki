@@ -75,6 +75,7 @@
 | HUAWEI Scale 3 | [HuaweiHagridWspHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/HuaweiHagridWspHandler.kt) | BLE GATT | &#10003; | &#10003; | &#10003; | &#10003; | o | o | n/a | The scale only answers after a Huawei Hagrid handshake, so CAK, C1 and C2 (32 hex characters each) have to be entered in the device settings first |
 | HUAWEI Scale 3 Pro | [HuaweiHagridWspHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/HuaweiHagridWspHandler.kt) | BLE GATT | &#10003; | &#10003; | &#10003; | &#10003; | o | o | n/a | The scale only answers after a Huawei Hagrid handshake, so CAK, C1 and C2 (32 hex characters each) have to be entered in the device settings first |
 | Hume Health Dara 2.0 | [HumeDara2Handler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/HumeDara2Handler.kt) | BLE GATT | &#10003; | n/a | &#10003; | n/a | &#10003; | &#10003; | n/a | - |
+| IFIT | [SinocareHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/SinocareHandler.kt) | BLE Broadcast | n/a | n/a | n/a | n/a | n/a | n/a | n/a | - |
 | iHealth HS2S | [IHealthHs2sHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/IHealthHs2sHandler.kt) | BLE GATT | &#10003; | &#10003; | &#10003; | &#10003; | &#10003; | n/a | n/a | Untested on hardware, see [#853](https://github.com/oliexdev/openScale/issues/853) |
 | iHealth HS2S Pro | [IHealthHs2sHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/IHealthHs2sHandler.kt) | BLE GATT | &#10003; | &#10003; | &#10003; | &#10003; | &#10003; | n/a | n/a | Untested on hardware, see [#853](https://github.com/oliexdev/openScale/issues/853) |
 | iHealth HS3 | [IHealthHS3Handler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/IHealthHS3Handler.kt) | Classic SPP | n/a | n/a | &#10003; | n/a | n/a | n/a | n/a | - |
@@ -146,7 +147,7 @@
 o : supported by the scale but still needs to be reverse engineered<br>
 n/a : not available on the scale
 
-_117 scales, generated from 71 registered handlers._
+_118 scales, generated from 71 registered handlers._
 
 ## Detailed information
 
