@@ -135,6 +135,7 @@
 | Vitafit VT701 | [VitafitVT701Handler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/VitafitVT701Handler.kt) | BLE GATT | &#10003; | n/a | &#10003; | n/a | n/a | n/a | n/a | - |
 | Weight Gurus Smart Scale 0376 | [WeightGurusA3Handler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/WeightGurusA3Handler.kt) | BLE GATT | &#10003; | &#10003; | n/a | &#10003; | &#10003; | n/a | o | - |
 | Wyze Scale (WHSCL1) | [IHealthHs2sHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/IHealthHs2sHandler.kt) | BLE GATT | &#10003; | &#10003; | &#10003; | &#10003; | &#10003; | n/a | n/a | Needs the scale's 32-character device key from the Wyze cloud. See [#853](https://github.com/oliexdev/openScale/issues/853) |
+| Wyze Scale X | [WyzeScaleXHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/WyzeScaleXHandler.kt) | BLE GATT | &#10003; | &#10003; | &#10003; | &#10003; | &#10003; | &#10003; | o | No Wyze account or key needed. The scale keeps using the weight unit openScale is set to. See [#853](https://github.com/oliexdev/openScale/issues/853) |
 | Xiaomi Body Composition Scale S400 | [MiScaleS400Handler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/MiScaleS400Handler.kt) | BLE Broadcast | &#10003; | n/a | &#10003; | n/a | n/a | n/a | n/a | See [#1297](https://github.com/oliexdev/openScale/pull/1297) for more details |
 | Xiaomi Body Composition Scale S800 | [XiaomiS800Handler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/XiaomiS800Handler.kt) | BLE Broadcast | o | n/a | n/a | n/a | n/a | n/a | n/a | - |
 | Xiaomi Mi Scale v1 | [MiScaleHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/MiScaleHandler.kt) | BLE GATT | n/a | &#10003; | &#10003; | &#10003; | n/a | n/a | n/a | No data on the scale is ever deleted |
@@ -148,7 +149,7 @@
 o : supported by the scale but still needs to be reverse engineered<br>
 n/a : not available on the scale
 
-_119 scales, generated from 71 registered handlers._
+_120 scales, generated from 72 registered handlers._
 
 ## Detailed information
 
