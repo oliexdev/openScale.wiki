@@ -52,12 +52,14 @@ Once you have decoded the protocol, you can implement the handler. `ScaleDeviceH
 
 Please read these before you start writing code. They are what keeps ~40 drivers maintainable side by side, and they are the points that come up most often in review.
 
-**Everything you add belongs to your scale.** A new device should be a new handler file, optionally one library file, one line in `ScaleFactory`, one line in `ScaleCatalog`, and your tests. Nothing else.
+**Everything you add belongs to your scale.** A new device should be a new handler file, optionally one library file, one line in `ScaleFactory`, one fixture per model in `ScaleCatalog`, your model ids in the id list of `ScaleFactoryTest`, and your tests. Nothing else.
 
 * **One library file per handler, not a package.** Put protocol parsing, decryption and body-composition math in a single `app/src/main/java/com/health/openscale/core/bluetooth/libs/MyScaleLib.kt` — not split across several files or a sub-package. Keep it free of Android dependencies so it can be unit-tested on the JVM, and leave the handler as the thin layer that moves bytes.
 * **Do not change the shared Bluetooth infrastructure.** `ScaleDeviceHandler`, the adapters (`GattScaleAdapter`, `BroadcastScaleAdapter`, `SppScaleAdapter`), `ScaleCommunicator` and everything else under `core/bluetooth/` outside `scales/` and `libs/` is shared by every scale in the app — a change there can break devices nobody in the PR owns. If your scale genuinely needs something the base class cannot do, **open an issue first** and describe what the protocol requires and why the existing helpers are not enough. A pull request that quietly modifies the base class will be asked to split that part out.
 * **Only decode what you have actually seen.** Decode a field only if a capture proves what it means. Fields you guessed at are written into people's measurement history, and plausibility checks do not save you — an unknown byte pair will pass a range check often enough to look right.
 * **Do not compute what openScale already derives.** BMI, BMR, lean body mass and similar values come from the app's own derived-value system. Publish what the scale really sends — weight, fat, impedance, heart rate — and simply leave the rest unset. Absence means "not measured"; there is no zero sentinel.
+* **`supportFor` only identifies.** It returns one of your declared models and stores nothing. Everything your protocol needs to know about the connected device comes from `model`, `address` and `advertisement` (see below).
+* **Model ids are forever.** Saved scales and measurements store a model's `id`. Never rename, reuse or remove an id once it is released.
 * **Secrets stay with the user.** If the scale needs a vendor key, offer an input for it via `DeviceConfigurationUi()` and store it in the per-driver settings. Do not add key-extraction tooling and never commit keys, MAC addresses or personal captures.
 
 The usual project conventions apply on top of that: the GPLv3 header on every new file, logging through the handler's `logD`/`logI`/`logW` helpers (not `android.util.Log`), and user-facing text in `res/values/strings.xml`.
@@ -84,19 +86,16 @@ class MyNewScaleHandler : ScaleDeviceHandler() {
 ```
 
 
-## 2. Implement Device Discovery (`supportFor`)
+## 2. Declare Your Models and Implement Discovery (`supportFor`)
 
-The first and most crucial method is `supportFor`. This is called for every scanned Bluetooth device to check if your handler can support it. The decision is usually based on the device's advertised name or the service UUIDs it broadcasts.
+First declare every product your handler supports as a fixed `DeviceSupport` constant and list them in `models`. Then implement `supportFor`: it is called for every scanned Bluetooth device and returns the matching model, or `null`. The decision is usually based on the device's advertised name or the service UUIDs it broadcasts.
 
 ```kotlin
-override fun supportFor(device: ScannedDeviceInfo): DeviceSupport? {
-    // Check based on the advertised name or service UUIDs.
-    // Using uppercase is a robust way to handle device name variations.
-    val name = device.name.uppercase()
+class MyNewScaleHandler : ScaleDeviceHandler() {
 
-    if (name.startsWith("MY_SCALE_BT_NAME")) {
-        // This handler supports the device. Return a description.
-        return DeviceSupport(
+    companion object {
+        private val MY_SCALE = DeviceSupport(
+            id = "myvendor.my_scale",       // stable forever, lowercase vendor.model
             displayName = "My Awesome Scale",
             capabilities = setOf(
                 DeviceCapability.LIVE_WEIGHT_STREAM,
@@ -110,16 +109,24 @@ override fun supportFor(device: ScannedDeviceInfo): DeviceSupport? {
         )
     }
 
-    // This handler does not support the device.
-    return null
+    override val models = listOf(MY_SCALE)
+
+    override fun supportFor(device: ScannedDeviceInfo): DeviceSupport? =
+        if (device.name.uppercase().startsWith("MY_SCALE_BT_NAME")) MY_SCALE else null
 }
 ```
 **Notes:**
 
-- `displayName`: The user-friendly name shown in the app's device list.
+- `id`: The scale's identity in openScale. The saved scale and every measurement store it, so the app finds your handler and model again without scanning. Never change it once released.
+- `displayName`: The user-friendly name shown in the app. It is fixed per model; do not build it from the advertised name.
 - `capabilities`: A Set of all features the scale hardware theoretically supports.
 - `implemented`: A subset of capabilities that your handler _actually_ implements. This helps the UI show what's working.
 - `linkMode`: Defines the communication type. Most modern scales use `CONNECT_GATT`.
+- One handler can serve several products or protocol variants: declare one model per variant and return the right one from `supportFor`.
+- `supportFor` must not store anything in your handler: it runs for every scan result. Each paired scale gets **its own instance** of your handler, created from its constructor, which learns the device only through:
+  - `model` — the model `supportFor` returned when the scale was paired. Branch on it for variant-specific behaviour (`when (model) { ... }`).
+  - `address` — the scale's MAC address, for protocols that use it (key derivation, frame validation).
+  - `advertisement` — the scale's latest advertisement in this session (GATT and broadcast, `null` for classic SPP). It can lack scan-response fields, so whatever you read from it needs a fallback.
 
 ## 3. Implement Connection Logic (`onConnected`)
 
@@ -205,19 +212,28 @@ Set only what the scale really measured — a value that is not in the measureme
 
 ### Contributing your own measurement types
 
-If your scale reports a quantity openScale has no predefined type for (say, a segmental body-fat percentage), your handler can declare its own key in its companion object:
+If your scale reports a quantity openScale has no predefined type for (say, a segmental body-fat percentage), your handler can declare its own key in its companion object and list it on every model that reports it:
 
 ```kotlin
 companion object {
+    // Declare the keys before the models that list them.
     private val FAT_LEFT_ARM = MeasurementType.devicePercent(
         "segmental.fat.left_arm", R.string.measurement_type_segmental_fat_left_arm,
         icon = MeasurementTypeIcon.IC_BICEPS,
         color = 0xFFE57373.toInt(),
     )
+
+    private val MY_SCALE = DeviceSupport(
+        id = "myvendor.my_scale",
+        // ...
+        measurementTypes = listOf(FAT_LEFT_ARM)
+    )
 }
 // ...
 m[FAT_LEFT_ARM] = Percent(decoded.leftArm)
 ```
+
+Listing the key on the model makes it known without the scale. `ScaleCatalogTest` fails if a handler declares a device type that none of its models lists.
 
 Icon and color only seed the type on first use — the user may restyle it afterwards. Pick an icon from the `MeasurementTypeIcon` enum and an ARGB color that fits the quantity; a good scheme lets the icon say *where* and the color say *what* (the BF1000 driver uses one body-part icon per segment, with red shades for fat and green shades for muscle). Without the parameters the type starts with a neutral default icon and color.
 
@@ -227,16 +243,14 @@ The matching measurement type is created in the app on first use; the user can r
 
 To make openScale aware of your new handler, you must add it to the list of known handlers in `ScaleFactory.kt`.
 
-Open `app/src/main/java/com/health/openscale/core/bluetooth/ScaleFactory.kt` and add an instance of your new handler to the list returned by `createHandlers()`. It's good practice to add it near the top.
+Open `app/src/main/java/com/health/openscale/core/bluetooth/ScaleFactory.kt` and add the constructor of your new handler to the `HANDLERS` list. Your handler needs a constructor without arguments: openScale creates its own instance for every paired scale.
 
 ```kotlin
 // In ScaleFactory.kt
 
-@VisibleForTesting
-internal fun createHandlers(): List<ScaleDeviceHandler> = listOf(
-    MyNewScaleHandler(), // Add your handler here
-    RenphoES26BBHandler(),
-    YunmaiHandler(isMini = false),
+private val HANDLERS: List<() -> ScaleDeviceHandler> = listOf(
+    ::MyNewScaleHandler, // Add your handler here
+    ::RenphoES26BBHandler,
     // ... other handlers
 )
 ```
@@ -246,7 +260,7 @@ internal fun createHandlers(): List<ScaleDeviceHandler> = listOf(
 
 ## 6. Add Your Scale to the Catalog
 
-This is the last required step, and it is a single line. Open `app/src/test/java/com/health/openscale/core/bluetooth/ScaleCatalog.kt` and add your scale to the `fixtures` list: a synthetic advertisement your `supportFor` recognises, plus the handler that has to claim it.
+This is the last required step. Open `app/src/test/java/com/health/openscale/core/bluetooth/ScaleCatalog.kt` and add your scale to the `fixtures` list: a synthetic advertisement your `supportFor` recognises, plus the handler that has to claim it.
 
 ```kotlin
 // In ScaleCatalog.kt, in the fixtures list
@@ -263,16 +277,16 @@ advertisement(
 ) claimedBy MyNewScaleHandler::class.java,
 ```
 
-That one line does three jobs:
+Add one fixture **per model** you declared. The fixtures do three jobs:
 
 * **It proves your handler is reachable.** `ScaleFactoryTest` runs every fixture through the real registry and asserts that *your* handler wins — this is what catches an existing driver swallowing your device, or your matcher stealing someone else's.
-* **It publishes your scale.** `ScaleCatalogTest` asks the winning handler for its `DeviceSupport` and generates the wiki page [Overview of supported scales](Supported-scales-in-openScale) from it. CI regenerates and pushes that page on every merge to `master`, so your scale appears in the table without anyone editing the wiki.
-* **It keeps the table honest.** A registered handler without a fixture fails the build, which is what stopped the old hand-written table from drifting behind the code.
+* **It publishes your scale.** `ScaleCatalogTest` reads your declared `models` and generates the wiki page [Overview of supported scales](Supported-scales-in-openScale) from it. CI regenerates and pushes that page on every merge to `master`, so your scale appears in the table without anyone editing the wiki.
+* **It keeps the table honest.** A declared model without a fixture, or a fixture that resolves to a model you did not declare, fails the build. That is what stopped the old hand-written table from drifting behind the code.
 
-Add one fixture per product your handler reports under a different display name (the Beurer, Medisana and Omron drivers each cover several models), because each display name becomes its own row.
+Finally, add your model ids to the id list in `ScaleFactoryTest` (`model ids are unique, well-formed and never change`). That list may only ever grow: it is what stops a released id from being renamed by accident.
 
 > [!NOTE]
-> Everything else in the published table — display name, connection type, capabilities — is read from your `supportFor`, so there is nothing else to write down. Only a free-text note for the "Remarks" column is maintained by hand, in `app/src/test/resources/scale_catalog_remarks.txt`.
+> Everything else in the published table — display name, connection type, capabilities — is read from your `models`, so there is nothing else to write down. Only a free-text note for the "Remarks" column is maintained by hand, in `app/src/test/resources/scale_catalog_remarks.txt`.
 
 Beyond that one fixture, add a unit test in `app/src/test/` for your library file — feed it a payload you captured (with the byte layout written down in a comment) and assert the values it decodes. This is the part reviewers can actually check, because nobody else owns your scale.
 
@@ -300,7 +314,7 @@ Once your handler is working reliably, sharing it with the openScale community i
 
 1.  **Fork the Repository:** Create your own fork of the official [openScale repository](https://github.com/oliexdev/openScale) on GitHub.
 2.  **Create a Branch:** In your fork, create a new branch for your changes (e.g., `feat/add-my-awesome-scale-handler`).
-3.  **Commit Your Changes:** Commit the new `MyNewScaleHandler.kt` file and the modifications to `ScaleFactory.kt`. Write a clear commit message, like `feat: Add support for My Awesome Scale`.
+3.  **Commit Your Changes:** Commit the new `MyNewScaleHandler.kt` file (and your library file, if any), the modifications to `ScaleFactory.kt`, your fixtures in `ScaleCatalog.kt`, your model ids in `ScaleFactoryTest.kt` and your tests. Write a clear commit message, like `feat: Add support for My Awesome Scale`.
 4.  **Open a Pull Request (PR):** Push your branch to your fork and open a new Pull Request against the `master` branch of the `oliexdev/openScale` repository.
 5.  **Describe Your PR:** In the Pull Request description, provide the following information:
     *   The exact model name of the scale you added.
