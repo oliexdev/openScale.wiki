@@ -1,5 +1,6 @@
 [openScale](Home)
 ---
+**Help**
 * [Frequently Asked Questions (FAQ)](Frequently-Asked-Questions-(FAQ))
 
 **Body metrics**
@@ -11,9 +12,9 @@
   * [Custom Bluetooth Scale](Custom-Bluetooth-Scale)
   * [Beurer/Sanitas](Beurer-Sanitas)
   * [Medisana](Medisana-BS444)
-  * [Trisa-Body-Analyze](Trisa-Body-Analyze)
+  * [Trisa Body Analyze](Trisa-Body-Analyze)
   * [Xiaomi](Xiaomi-Bluetooth-Mi-Scale)
-* [How-to support a new scale](How-to-support-a-new-scale)
+* [How to support a new scale](How-to-support-a-new-scale)
 
 **Import & sync**
 * [Autosync with Nextcloud](Autosync-with-Nextcloud)
