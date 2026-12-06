@@ -107,3 +107,67 @@ Female: (0.29569 * WEIGHT) + (0.41813 * BODY_HEIGHT) - 43.2933</td>
 <td>WEIGHT - BODY_FAT</td>
 </tr>
 </table>
+
+## Normal ranges
+
+openScale judges values against a normal range (shown as colors and a gauge in the overview). The defaults depend on age and sex:
+
+<table>
+<tr>
+<td><b>Type</b></td>
+<td><b>Default</b></td>
+<td><b>Source</b></td>
+</tr>
+<tr>
+<td>BMI</td>
+<td>Ages 5–18: per year and sex<br>Adults: 18.5–25</td>
+<td><a href="https://www.who.int/tools/growth-reference-data-for-5to19-years/indicators/bmi-for-age">WHO growth reference (5–19 years)</a>, <a href="https://www.cdc.gov/bmi/adult-calculator/bmi-categories.html">CDC adult BMI categories</a></td>
+</tr>
+<tr>
+<td>Weight</td>
+<td>Weight at a normal BMI (see above) for the user's height</td>
+<td>WEIGHT = BODY_HEIGHT² × BMI range</td>
+</tr>
+<tr>
+<td>Muscle mass</td>
+<td>Age bands per sex, 18–88 years</td>
+<td>Janssen et al. (2000), "Skeletal muscle mass and distribution in 468 men and women aged 18–88 yr" in J Appl Physiol 89: 81–88</td>
+</tr>
+<tr>
+<td>Lean body mass</td>
+<td>Age bands per sex (P25–P75), 18–88 years</td>
+<td>Italian reference values, DOI: 10.26355/eurrev_201811_16415</td>
+</tr>
+<tr>
+<td>Body fat, body water, waist, WHR, WHtR, visceral fat</td>
+<td>Age bands, per sex where it differs</td>
+<td></td>
+</tr>
+</table>
+
+For BMI and weight you can also pick one of these formulas:
+
+<table>
+<tr>
+<td><b>Formula</b></td>
+<td><b>Normal BMI</b></td>
+<td><b>Source</b></td>
+</tr>
+<tr>
+<td>Age-adjusted BMI</td>
+<td>19–24 (19–24 years), 20–25 (25–34), 21–26 (35–44), 22–27 (45–54), 23–28 (55–64), 24–29 (65+); not defined below 19 years</td>
+<td>National Research Council (1989), "Diet and Health: Implications for Reducing Chronic Disease Risk"</td>
+</tr>
+<tr>
+<td>BMI for Asian populations</td>
+<td>18.5–23 for adults</td>
+<td>WHO Expert Consultation (2004), "Appropriate body-mass index for Asian populations and its implications for policy and intervention strategies" in Lancet 363: 157–163</td>
+</tr>
+</table>
+
+To change the evaluation of a type, open *Settings → Measurement Types*, select the type and tap *Evaluation*. There you can pick a formula or define your own ranges per age group, for everyone or per sex. A scale may bring its manufacturer's ranges; they apply to measurements of that scale unless you chose your own.
+
+### Plausible values
+
+Values outside a plausible range are flagged with a warning icon. Readings from a Bluetooth scale outside it are dropped, manual entries are refused, and a CSV import keeps them but writes a warning to the log. The ranges are wide on purpose: weight 1–600 kg, body fat 1–75 %, body water 20–85 %, muscle 5–90 %, protein up to 100 %; everything else must be above zero. A scale can set its own range for the values it measures.
+

@@ -208,7 +208,7 @@ m[MeasurementType.IMPEDANCE] = Ohm(impedance)           // raw impedance, if the
 m[MeasurementType.HEART_RATE] = Bpm(bpm)
 ```
 
-Set only what the scale really measured — a value that is not in the measurement simply counts as "not reported". Non-finite or non-positive numbers are dropped automatically, so you do not need `if (x > 0f)` guards around your writes.
+Set only what the scale really measured — a value that is not in the measurement simply counts as "not reported". Values outside the key's valid range are dropped automatically (by default anything not above zero, plus non-finite numbers), so you do not need `if (x > 0f)` guards around your writes.
 
 ### Contributing your own measurement types
 
@@ -238,6 +238,59 @@ Listing the key on the model makes it known without the scale. `ScaleCatalogTest
 Icon and color only seed the type on first use — the user may restyle it afterwards. Pick an icon from the `MeasurementTypeIcon` enum and an ARGB color that fits the quantity; a good scheme lets the icon say *where* and the color say *what* (the BF1000 driver uses one body-part icon per segment, with red shades for fat and green shades for muscle). Without the parameters the type starts with a neutral default icon and color.
 
 The matching measurement type is created in the app on first use; the user can rename and restyle it afterwards. Use `devicePercent` / `deviceKg` for unit-bearing values, `deviceFloat` for dimensionless scores, `deviceInt` / `deviceText` for counts and text. Prefer a semantic path a second scale reporting the same quantity could reuse (`"segmental.fat.left_arm"`) over a vendor-bound one, so the user's history survives switching scales — and check the existing handlers first: if another driver already declares the same quantity, reuse its path.
+
+### Valid ranges and normal ranges
+
+Every key carries two definitions:
+
+* a **valid range**: values outside it are implausible. A reading over Bluetooth drops them (with a log line), a CSV import keeps them but logs a warning, manual entry refuses them, and the app flags stored ones. It is given in the key's delivery unit and cannot be changed by the user.
+* an **evaluation**: the normal range the value is judged against (the colors and gauge in the overview). It is either age bands (`bands`), a `formula`, or none.
+
+The app has defaults for its predefined keys (e.g. body fat 1–75 % with age bands per sex). If your scale's manufacturer defines its own, refine the key for your model; values still land in the same measurement type:
+
+```kotlin
+companion object {
+    private val FAT = MeasurementType.BODY_FAT.refine(
+        validRange = validRange(3f..60f),
+        evaluation = bands(UnitType.PERCENT) {
+            male(20..39, 8f, 19.9f);  male(40..59, 11f, 21.9f);  male(60..120, 13f, 24.9f)
+            female(20..39, 21f, 32.9f); female(40..59, 23f, 33.9f); female(60..120, 24f, 35.9f)
+        },
+    )
+
+    // Your own key can declare both, too, e.g. a value that may be negative:
+    private val HYDRATION_SHIFT = MeasurementType.devicePercent(
+        "hydration_shift", R.string.measurement_type_hydration_shift,
+        validRange = validRange(-20f..20f),
+    )
+
+    private val MY_SCALE = DeviceSupport(
+        id = "myvendor.my_scale",
+        // ...
+        measurementTypes = listOf(FAT, HYDRATION_SHIFT)
+    )
+}
+// ...
+m[FAT] = Percent(decoded.fat)   // writing through MeasurementType.BODY_FAT works as well
+```
+
+A formula gets the person (age, sex, height) and every value of the same measurement in its key's delivery unit, so it can depend on other values:
+
+```kotlin
+evaluation = formula(UnitType.PERCENT, R.string.my_formula_label, R.string.my_formula_description) { s ->
+    val bmi = s[MeasurementType.BMI] ?: return@formula null   // null = cannot be evaluated
+    MyScaleLib.fatRange(bmi, s.ageYears, s.gender)
+}
+```
+
+Put anything beyond a few lines into your lib in `libs/`, with a test.
+
+Rules and behaviour:
+
+* List the refined key on every model it applies to. Each model may list one key per measurement type. `ScaleCatalogTest` checks this.
+* Bands are either all for both sexes (`any`) or all per sex (`male` / `female`), and per sex the ages follow each other without gaps. Gaps are only allowed before the first and after the last band. Ages are inclusive.
+* Your definitions apply only to measurements your scale took. The order is: the user's own choice in the type editor, then the scale that took the measurement, then the app default.
+* Everything stays in your handler (and its lib). You do not need to touch `MeasurementType.kt`, the app's reference tables or other handlers.
 
 ## 5. Register the Handler
 
