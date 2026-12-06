@@ -246,7 +246,7 @@ Every key carries two definitions:
 * a **valid range**: values outside it are implausible. A reading over Bluetooth drops them (with a log line), a CSV import keeps them but logs a warning, manual entry refuses them, and the app flags stored ones. It is given in the key's delivery unit and cannot be changed by the user.
 * an **evaluation**: the normal range the value is judged against (the colors and gauge in the overview). It is either age bands (`bands`), a `formula`, or none.
 
-The app has defaults for its predefined keys (e.g. body fat 1–75 % with age bands per sex). If your scale's manufacturer defines its own, refine the key for your model; values still land in the same measurement type:
+The app has defaults for its predefined keys (e.g. body fat: valid 1–75 %, normal range by the Gallagher formula; see [Body metric evaluation](Body-metric-evaluation)). If your scale's manufacturer defines its own, refine the key for your model; values still land in the same measurement type:
 
 ```kotlin
 companion object {
