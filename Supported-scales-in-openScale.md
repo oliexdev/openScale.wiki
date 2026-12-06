@@ -49,6 +49,7 @@
 | Cult Smart Scale Pro | [CultSmartScaleProHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/CultSmartScaleProHandler.kt) | BLE GATT | &#10003; | n/a | &#10003; | n/a | n/a | n/a | o | - |
 | Custom openScale | [CustomOpenScaleHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/CustomOpenScaleHandler.kt) | BLE GATT | &#10003; | &#10003; | &#10003; | &#10003; | n/a | n/a | n/a | See [here](Custom-Bluetooth-Scale) for a tutorial |
 | Digoo DG-SO38H (Mengii) | [DigooDGSO38HHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/DigooDGSO38HHandler.kt) | BLE GATT | &#10003; | n/a | &#10003; | n/a | &#10003; | &#10003; | n/a | Initialisation process needs to be reverse engineered. Currently you have to use the vendor's app once to initialise the scale. |
+| Dr. Trust SSW526 | [TaylorBIAHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/TaylorBIAHandler.kt) | BLE GATT | &#10003; | n/a | &#10003; | &#10003; | &#10003; | n/a | n/a | Body composition is computed by openScale from the measured impedance with standard BIA formulas, so it differs from the Dr Trust 360 app's (closed) figures; weight, BMI and impedance match. See [#1257](https://github.com/oliexdev/openScale/issues/1257) |
 | Dr. Trust SSW532 | [DrTrustSSW532Handler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/DrTrustSSW532Handler.kt) | BLE GATT | &#10003; | n/a | &#10003; | n/a | &#10003; | n/a | n/a | - |
 | EEBBL Body Fat Scale (P1) - 8-electrode | [EEBBLHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/EEBBLHandler.kt) | BLE GATT | o | n/a | &#10003; | &#10003; | &#10003; | &#10003; | n/a | - |
 | ES-CS20M / ES-32MD | [ESCS20MHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/ESCS20MHandler.kt) | BLE GATT | &#10003; | n/a | &#10003; | n/a | n/a | n/a | n/a | Uses the Trisa Body Analyze body measurement library until the original [QN scale library](https://github.com/oliexdev/openScale/issues/373) is fully reverse engineered |
@@ -152,7 +153,7 @@
 o : supported by the scale but still needs to be reverse engineered<br>
 n/a : not available on the scale
 
-_123 scales, generated from 71 registered handlers._
+_124 scales, generated from 71 registered handlers._
 
 ## Detailed information
 
