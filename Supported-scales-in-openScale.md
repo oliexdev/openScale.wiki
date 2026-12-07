@@ -118,12 +118,14 @@
 | RENPHO Elis Solar (R-A020) | [RenphoES26BBHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/RenphoES26BBHandler.kt) | BLE GATT | &#10003; | &#10003; | &#10003; | n/a | n/a | n/a | n/a | - |
 | RENPHO ES-26BB-B | [RenphoES26BBHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/RenphoES26BBHandler.kt) | BLE GATT | &#10003; | &#10003; | &#10003; | n/a | n/a | n/a | n/a | - |
 | RENPHO ES-WBE28 | [RenphoHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/RenphoHandler.kt) | BLE GATT | o | n/a | n/a | &#10003; | &#10003; | n/a | n/a | - |
+| RENPHO ES-WBE28 (QN-Scale) | [RenphoHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/RenphoHandler.kt) | BLE GATT | o | n/a | n/a | n/a | n/a | n/a | n/a | - |
 | RENPHO Scale (QN) | [QNHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/QNHandler.kt) | BLE GATT | &#10003; | n/a | &#10003; | &#10003; | n/a | n/a | n/a | - |
 | Robi S9 | [RobiS9Handler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/RobiS9Handler.kt) | BLE GATT | n/a | n/a | &#10003; | n/a | n/a | n/a | n/a | - |
 | Runstar R5 | [RunstarR5Handler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/RunstarR5Handler.kt) | BLE GATT | o | n/a | &#10003; | &#10003; | &#10003; | &#10003; | n/a | - |
 | Runstar R6 | [RunstarR6Handler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/RunstarR6Handler.kt) | BLE GATT | &#10003; | &#10003; | &#10003; | n/a | n/a | n/a | n/a | - |
 | RyFit (云悦) Smart Scale | [RyFitHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/RyFitHandler.kt) | BLE GATT | &#10003; | n/a | &#10003; | &#10003; | n/a | n/a | n/a | - |
 | Sacoma Ultra | [RunstarR6Handler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/RunstarR6Handler.kt) | BLE GATT | &#10003; | &#10003; | &#10003; | n/a | n/a | n/a | n/a | Body composition needs the handlebar held during the weigh-in; with feet only the scale measures no impedance |
+| Salente SlimFit | [SalenteSlimFitHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/SalenteSlimFitHandler.kt) | BLE Broadcast | &#10003; | n/a | &#10003; | n/a | n/a | n/a | n/a | - |
 | Samsung Smart Scale (GP-BELAD001BP0) | [PlainSigScaleHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/PlainSigScaleHandler.kt) | BLE GATT | n/a | n/a | n/a | &#10003; | &#10003; | n/a | &#10003; | - |
 | Sanitas SBF70 / SilverCrest SBF75 / Crane | [BeurerSanitasHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/BeurerSanitasHandler.kt) | BLE GATT | &#10003; | &#10003; | &#10003; | &#10003; | &#10003; | &#10003; | &#10003; | The assigned user name on the scale and in openScale have to be the same, see [FAQ](Frequently-Asked-Questions-(FAQ)#how-do-i-get-the-body-metrics-water-muscle-fat-percentage-on-my-sbf70-scale) |
 | Sanitas SBF72 | [SanitasSbf72Handler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/SanitasSbf72Handler.kt) | BLE GATT | &#10003; | n/a | n/a | &#10003; | &#10003; | n/a | &#10003; | - |
@@ -153,7 +155,7 @@
 o : supported by the scale but still needs to be reverse engineered<br>
 n/a : not available on the scale
 
-_124 scales, generated from 71 registered handlers._
+_126 scales, generated from 72 registered handlers._
 
 ## Detailed information
 
