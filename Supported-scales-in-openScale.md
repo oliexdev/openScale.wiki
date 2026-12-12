@@ -60,6 +60,7 @@
 | Eufy C20 (T9130) | [EufyC20Handler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/EufyC20Handler.kt) | BLE Broadcast | &#10003; | o | &#10003; | n/a | n/a | n/a | n/a | - |
 | Eufy P1 | [OneByoneHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/OneByoneHandler.kt) | BLE GATT | &#10003; | &#10003; | &#10003; | &#10003; | n/a | &#10003; | n/a | - |
 | Eufy Smart Scale P2/P2 Pro | [EufyP2Handler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/EufyP2Handler.kt) | BLE GATT | &#10003; | n/a | &#10003; | n/a | n/a | n/a | n/a | - |
+| Eufy Smart Scale T9140 | [EufyT9140Handler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/EufyT9140Handler.kt) | BLE GATT | &#10003; | &#10003; | o | &#10003; | n/a | o | n/a | Only units that advertise as "eufy T9140". T9140 units that advertise as "eufy T9120" are supported as Eufy A1. See [#772](https://github.com/oliexdev/openScale/issues/772) |
 | Excelvan CF36xBLE | [ExcelvanCF36xHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/ExcelvanCF36xHandler.kt) | BLE GATT | &#10003; | n/a | &#10003; | n/a | &#10003; | &#10003; | n/a | - |
 | Exingtech Y1 (VScale) | [ExingtechY1Handler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/ExingtechY1Handler.kt) | BLE GATT | &#10003; | n/a | n/a | n/a | &#10003; | n/a | n/a | - |
 | Fitdays FG2202WB | [RunstarR6Handler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/RunstarR6Handler.kt) | BLE GATT | &#10003; | &#10003; | &#10003; | n/a | n/a | n/a | n/a | Body composition needs the handlebar held during the weigh-in; with feet only the scale measures no impedance |
@@ -156,7 +157,7 @@
 o : supported by the scale but still needs to be reverse engineered<br>
 n/a : not available on the scale
 
-_127 scales, generated from 72 registered handlers._
+_128 scales, generated from 73 registered handlers._
 
 ## Detailed information
 
