@@ -140,6 +140,7 @@
 | SWAN | [MGBHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/MGBHandler.kt) | BLE GATT | &#10003; | n/a | &#10003; | &#10003; | &#10003; | &#10003; | n/a | - |
 | SWAN / Icomon (MGB) | [MGBHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/MGBHandler.kt) | BLE GATT | &#10003; | n/a | &#10003; | &#10003; | &#10003; | &#10003; | n/a | - |
 | Taylor 5331891 BIA Scale | [TaylorBIAHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/TaylorBIAHandler.kt) | BLE GATT | &#10003; | n/a | &#10003; | o | o | o | n/a | - |
+| Terraillon Smart Connect | [WeightGurusA3Handler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/WeightGurusA3Handler.kt) | BLE GATT | &#10003; | &#10003; | n/a | &#10003; | n/a | n/a | n/a | - |
 | Trisa Body Analyze 4.0 | [TrisaBodyAnalyzeHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/TrisaBodyAnalyzeHandler.kt) | BLE GATT | &#10003; | n/a | n/a | &#10003; | n/a | n/a | n/a | See [Trisa Body Analyze](Trisa-Body-Analyze) for the protocol |
 | Urikar Aero I | [TaylorBIAHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/TaylorBIAHandler.kt) | BLE GATT | &#10003; | &#10003; | &#10003; | &#10003; | &#10003; | &#10003; | n/a | Sold with the Fitdays app (the label reads "Urikar APP"). The display unit (kg, lb, st) follows the weight unit set in openScale. Body composition needs bare feet on the electrodes; without contact only the weight is recorded. |
 | Vitafit VT701 | [VitafitVT701Handler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/VitafitVT701Handler.kt) | BLE GATT | &#10003; | n/a | &#10003; | n/a | n/a | n/a | n/a | - |
@@ -159,7 +160,7 @@
 o : supported by the scale but still needs to be reverse engineered<br>
 n/a : not available on the scale
 
-_130 scales, generated from 74 registered handlers._
+_131 scales, generated from 74 registered handlers._
 
 ## Detailed information
 
