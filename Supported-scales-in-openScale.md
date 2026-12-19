@@ -133,6 +133,7 @@
 | Sanitas SBF73 | [SanitasSbf72Handler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/SanitasSbf72Handler.kt) | BLE GATT | &#10003; | n/a | n/a | &#10003; | &#10003; | n/a | &#10003; | - |
 | Scale Up | [ScaleupHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/ScaleupHandler.kt) | BLE Broadcast | n/a | n/a | &#10003; | n/a | n/a | n/a | n/a | - |
 | Senssun Fat | [SenssunHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/SenssunHandler.kt) | BLE GATT | &#10003; | n/a | n/a | &#10003; | &#10003; | n/a | n/a | - |
+| Silvergear Smart Scale | [SilvergearTuyaHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/SilvergearTuyaHandler.kt) | BLE GATT | o | n/a | &#10003; | n/a | n/a | n/a | n/a | Tuya BLE scale (category tzc1). The device_id, uuid and local_key from the Tuya cloud have to be entered in the device settings first; live weight and foot impedance are implemented, history sync is not. |
 | Sinocare | [SinocareHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/SinocareHandler.kt) | BLE Broadcast | n/a | n/a | n/a | n/a | n/a | n/a | n/a | - |
 | Soehnle Scale | [SoehnleHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/SoehnleHandler.kt) | BLE GATT | &#10003; | &#10003; | &#10003; | &#10003; | &#10003; | n/a | &#10003; | - |
 | SWAN | [MGBHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/MGBHandler.kt) | BLE GATT | &#10003; | n/a | &#10003; | &#10003; | &#10003; | &#10003; | n/a | - |
@@ -157,7 +158,7 @@
 o : supported by the scale but still needs to be reverse engineered<br>
 n/a : not available on the scale
 
-_128 scales, generated from 73 registered handlers._
+_129 scales, generated from 74 registered handlers._
 
 ## Detailed information
 
