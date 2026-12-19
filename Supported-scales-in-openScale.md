@@ -99,6 +99,7 @@
 | Omron HBF-228T | [OmronWlcHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/OmronWlcHandler.kt) | BLE GATT | &#10003; | &#10003; | n/a | n/a | n/a | n/a | n/a | - |
 | Omron HBF-230T | [OmronWlcHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/OmronWlcHandler.kt) | BLE GATT | &#10003; | &#10003; | n/a | n/a | n/a | n/a | n/a | - |
 | Omron HBF-702T | [OmronWlcHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/OmronWlcHandler.kt) | BLE GATT | &#10003; | &#10003; | n/a | n/a | n/a | n/a | n/a | - |
+| Omron HN-300T2 | [OmronWlcHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/OmronWlcHandler.kt) | BLE GATT | n/a | &#10003; | n/a | n/a | n/a | n/a | n/a | Weight only; only the first on-device user (slot 0) is read. |
 | Omron KRD-703T | [OmronWlcHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/OmronWlcHandler.kt) | BLE GATT | &#10003; | &#10003; | n/a | n/a | n/a | n/a | n/a | - |
 | Omron VIVA | [OmronWlcHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/OmronWlcHandler.kt) | BLE GATT | &#10003; | &#10003; | n/a | n/a | n/a | n/a | n/a | - |
 | PICOOC | [PicoocHandler](https://github.com/oliexdev/openScale/blob/master/android_app/app/src/main/java/com/health/openscale/core/bluetooth/scales/PicoocHandler.kt) | BLE GATT | &#10003; | o | &#10003; | &#10003; | &#10003; | &#10003; | o | Includes Mini Pro (13-byte measurement frames) and S3 Lite V2.0 (16-byte frames). Weight and impedance are recorded; missing body-composition values are estimated by openScale's StandardImpedanceLib. |
@@ -158,7 +159,7 @@
 o : supported by the scale but still needs to be reverse engineered<br>
 n/a : not available on the scale
 
-_129 scales, generated from 74 registered handlers._
+_130 scales, generated from 74 registered handlers._
 
 ## Detailed information
 
